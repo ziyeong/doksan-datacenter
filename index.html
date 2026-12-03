@@ -13,15 +13,17 @@
    COLOUR 아이보리 #f3efe4, 먹 #2b2a26, 저채도 녹색 #6f8a62, 청색 #5d84a0, 흙색 #9a7b5a, 강조 #b4532a
    TYPE IBM Plex Sans KR 700 + 400
    LAYOUT 노트북: 축측도 1fr + 패널 360px, 한 화면 앱. 휴대폰: 축측도 62svh 위, 패널 아래 */
-:root{color-scheme:light;--bg:#f3efe4;--paper:#fbf8f1;--ink:#2b2a26;--mute:#6d685d;--line:#d9d2c2;--green:#6f8a62;--blue:#5d84a0;--earth:#9a7b5a;--acc:#b4532a}
+:root{color-scheme:light;--bg:#f3efe4;--paper:#fbf8f1;--ink:#2b2a26;--mute:#6d685d;--line:#d9d2c2;--green:#6f8a62;--blue:#5d84a0;--earth:#9a7b5a;--acc:#b4532a;--panel:#fbf8f1;--soft:#ece6d8;--ok:#3f6b3a;--talk:#b8862a;--no:#b5ad9c;--low:#e7e1d3;--river:#a9c3d3;--reed:#cfd8bf;--bld:#c3c3bd;--home:#ddd2c1;--eco:#4f6b45}
 :root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
 header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:14px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
 h1{font-size:24px;letter-spacing:-.02em;margin:0;line-height:1.1}
 header p{margin:0;color:var(--mute);font-size:14px}
+@media(max-width:1500px){header p{display:none}}
 .badge{font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:1px 10px;white-space:nowrap}
 main{display:grid;min-height:0}
 @media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 360px}}
@@ -79,9 +81,41 @@ textarea{min-height:70px;resize:vertical}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .warn{font-size:13px;background:#f5e7d8;color:#7a4320;border-radius:8px;padding:8px 10px;margin:8px 0}
 details summary{cursor:pointer;font-size:14px;font-weight:700;margin-top:14px}
+.views{display:flex;gap:3px;background:var(--soft);padding:3px;border-radius:10px;margin-left:auto;flex-wrap:wrap}
+.vw{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer;min-height:36px}
+.vw[aria-selected=true]{background:var(--paper);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#alt{position:absolute;inset:0;overflow:auto;padding:20px max(2.4vw,16px) 20px}
+#alt h2{font-size:22px;margin:0 0 4px;letter-spacing:-.01em}
+#alt .sub{color:var(--mute);margin:0 0 14px;font-size:14px;max-width:84ch}
+#alt .fig{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
+#alt .fig svg{display:block;width:100%;min-width:640px;height:auto;max-height:calc(100svh - 250px)}
+#alt .vnote{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.halo{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+#v_side{overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px;grid-row:1/-1}
+#v_side h3{font-size:16px;margin:0 0 8px}
+.vctl{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer;min-height:36px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi div{background:var(--soft);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.ramp{height:10px;border-radius:5px;background:linear-gradient(90deg,#fbeee4,#f2b98f,#e07a43,#a8391a)}
+.rampl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.det{border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.det h4{margin:0 0 6px;font-size:16px}
+.det p{margin:0 0 8px}
+.vst{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:6px}
+.s-ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.s-talk{background:color-mix(in srgb,var(--talk) 22%,transparent);color:#7a5308}
+.s-no{background:var(--soft);color:var(--ink)}
+.s-low{background:var(--soft);color:var(--mute)}
+.vleg{display:grid;gap:6px;font-size:14px}
+.vleg i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:8px}
+.toast{position:absolute;right:16px;bottom:16px;background:var(--ink);color:var(--paper);padding:7px 14px;border-radius:8px;font-size:14px}
+.erow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:7px 0;font-size:14px}
 code{font-size:12px;background:var(--bg);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
 </style>
-<style>[hidden]{display:none!important}img{max-width:100%}</style>
 </head>
 <body>
 
@@ -91,14 +125,17 @@ code{font-size:12px;background:var(--bg);padding:1px 4px;border-radius:4px;overf
   <h1>비인간 생태 관계 지도</h1>
   <p>독산동 데이터센터와 안양천 사이, 하나의 땅을 여섯 층으로 띄워 비인간 존재와의 관계를 탐색합니다.</p>
   <span class="badge" id="basebadge">개념 모델 · 실제 공간정보 아님</span>
+  <div class="views" role="tablist" id="views"><button class="vw" data-v="axo" aria-selected="true">분해 축측도</button><button class="vw" data-v="heat" aria-selected="false">노출 히트맵</button><button class="vw" data-v="mx" aria-selected="false">근거 매트릭스</button><button class="vw" data-v="tr" aria-selected="false">단면도</button></div>
 </header>
 <main>
   <div class="stage" id="stage">
     <canvas id="cv" aria-label="분해 축측 투영 생태 레이어 지도"></canvas>
-    <div class="hint">드래그로 회전 · 휠로 확대<br>요소를 누르면 연결 관계가 강조됩니다</div>
+    <div class="hint" id="hint">드래그로 회전 · 휠로 확대<br>요소를 누르면 연결 관계가 강조됩니다</div>
     <div class="place" id="placebar" hidden>도시 환경 층에서 사진 위치를 누르세요 · Esc 취소</div>
     <div class="tip" id="tip" hidden></div>
-    <div class="ctl">
+    <div id="alt" hidden><h2 id="v_t"></h2><p class="sub" id="v_st"></p><div class="fig" id="v_fig"></div><p class="vnote" id="v_nt"></p></div>
+    <div class="toast" id="toast" hidden></div>
+    <div class="ctl" id="ctl">
       <div class="row" id="lyrs"></div>
       <div class="row">
         <label class="sl">층 간격 <input type="range" id="gap" min="0" max="170" value="100"></label>
@@ -108,12 +145,13 @@ code{font-size:12px;background:var(--bg);padding:1px 4px;border-radius:4px;overf
     </div>
   </div>
   <aside>
-    <div class="tabs" role="tablist">
+    <div class="tabs" role="tablist" id="ptabs">
       <button class="tab" role="tab" data-p="about" aria-selected="true">연구</button>
       <button class="tab" role="tab" data-p="el" aria-selected="false">비인간 요소</button>
       <button class="tab" role="tab" data-p="ph" aria-selected="false">현장 사진</button>
     </div>
     <div class="pane" id="pane"></div>
+    <div id="v_side" hidden></div>
   </aside>
 </main>
 </div>
@@ -150,7 +188,7 @@ const CONCEPT={
 const trees=[];for(let z=-190;z<=195;z+=24){trees.push([13,z],[37,z])}
 const insects=Array.from({length:22},()=>{const z=-180+R()*360;return [rx(z)+6+R()*(vx(z)-rx(z)-12),z]});
 const fish=Array.from({length:14},()=>{const z=-185+R()*370;return [-292+R()*(rx(z)+292-10),z]});
-const E=[
+const E0=[
  {id:'river',L:'water',n:'안양천 하도',st:'obs',g:{t:'poly',p:riverPoly},src:'01 현장조사',d:'연구팀이 도보로 관찰한 하천입니다(01). 데이터센터 가까이를 흐르지만 이 지도의 방향과 거리는 실측이 아닙니다.'},
  {id:'reclaim',L:'water',n:'재이용수 유입',st:'lit',g:{t:'dot',p:[-262,-160],r:14},src:'07 안양군포의왕환경운동연합',d:'안양천 유량의 약 70%가 하수처리 재이용수이고 수온은 21~23℃라고 답했습니다(07). 데이터센터와 무관하게 이미 있는 압력입니다. 표시 위치는 개념입니다.'},
  {id:'drain',L:'water',n:'빗물·보조 용수 배수',st:'pot',g:{t:'line',p:[[-90,50],[-130,78],[-170,92],[-212,96]],w:4},src:'05 시공사, 07',d:'독산동 데이터센터는 공랭식이라 냉각수 배출의 직접 영향은 작다고 했습니다(07). 보조 용수와 빗물이 어디로 나가는지는 공개되지 않았습니다. 선은 가정한 경로입니다.'},
@@ -171,7 +209,7 @@ const E=[
  {id:'heat',L:'air',n:'폐열',st:'pot',g:{t:'ell',p:[-168,-14],a:58,b:40},src:'07, 팀 AcciMap',d:'하천변으로 향하는 폐열이 이미 스트레스를 받는 생태계에 부담을 더할 수 있다고 했습니다(07). 미기후 영향은 검토된 적이 없습니다. 범위는 가정입니다.'},
  {id:'light',L:'air',n:'야간 조명',st:'pot',g:{t:'glow',p:[[-80,-10,48],[-142,-120,30],[-142,70,30]]},src:'11 한국수달연구센터, 팀 AcciMap',d:'야간 조명이 복원지와 수달 이동에 주는 영향 자료는 없습니다. 수달센터는 빛도 없는 편이 낫다고 했습니다(11). 조명 위치는 가정입니다.'}
 ];
-const REL=[
+const REL0=[
  ['otter','river','안양천 방문이 영상으로 확인됨(07)'],
  ['otter','sound','소음은 없는 편이 낫다(11)'],
  ['otter','light','빛은 없는 편이 낫다(11)'],
@@ -194,11 +232,31 @@ const REL=[
  ['homes','sound','냉각 소음 누적 우려(03)'],
  ['dc','imperv','가정: 건물 아래 불투수면'],
  ['reed','rsoil','가정: 풀숲 아래 투수 토양']];
-const EM=Object.fromEntries(E.map(e=>[e.id,e]));E.forEach(e=>{e.rel=[];e.why={}});
-REL.forEach(([a,b,w])=>{EM[a].rel.push(b);EM[b].rel.push(a);EM[a].why[b]=w;EM[b].why[a]=w});
+let E=[],EM={};
+const DB={el:{},rel:{}};
+const clampN=(v,a,b)=>Math.max(a,Math.min(b,+v||0)),clampS=(v,n)=>String(v??'').slice(0,n);
+const MOVABLE=t=>['dot','ell','poly','hatch','line','dots','glow'].includes(t);
+const rk=(a,b)=>a<b?a+'__'+b:b+'__'+a;
+function offG(g,dx,dz){if(!dx&&!dz)return g;const m=([x,z,...r])=>[x+dx,z+dz,...r];const n={...g};if(g.t==='dot'||g.t==='ell')n.p=m(g.p);else n.p=g.p.map(m);return n}
+function gpt(g){if(g.t==='dot'||g.t==='ell')return g.p;if(g.t==='glow')return g.p[0];if(g.t==='line')return g.p[Math.floor(g.p.length/2)];if(g.p)return cen(g.p);return [0,0]}
+const baseAnchor=id=>{const b=E0.find(x=>x.id===id);return b?gpt(b.g):[0,0]};
+function rebuild(){
+ const out=[];
+ E0.forEach(b=>{const o=DB.el[b.id];if(o&&o.hidden)return;const e={...b};
+  if(o){if(o.n)e.n=clampS(o.n,60);if(ST[o.st])e.st=o.st;if(typeof o.src==='string')e.src=clampS(o.src,200);if(typeof o.d==='string')e.d=clampS(o.d,1200);e.edited=o;if(MOVABLE(b.g.t)&&(o.dx||o.dz))e.g=offG(b.g,clampN(o.dx,-600,600),clampN(o.dz,-400,400))}
+  out.push(e)});
+ Object.entries(DB.el).forEach(([id,o])=>{if(!o||!o.custom||o.hidden||LI[o.L]==null||E0.some(b=>b.id===id))return;
+  out.push({id,custom:true,L:o.L,n:clampS(o.n,60)||'새 요소',st:ST[o.st]?o.st:'pot',src:clampS(o.src,200),d:clampS(o.d,1200),g:{t:'dot',p:[clampN(o.x,-300,300),clampN(o.z,-200,200)],r:12},edited:o})});
+ E=out;EM=Object.fromEntries(E.map(e=>[e.id,e]));E.forEach(e=>{e.rel=[];e.why={}});
+ const add=(a,b,w)=>{if(!EM[a]||!EM[b]||a===b||EM[a].rel.includes(b))return;EM[a].rel.push(b);EM[b].rel.push(a);EM[a].why[b]=w;EM[b].why[a]=w};
+ REL0.forEach(([a,b,w])=>{const o=DB.rel[rk(a,b)];if(o&&o.removed)return;add(a,b,o&&typeof o.why==='string'&&o.why?clampS(o.why,200):w)});
+ Object.values(DB.rel).forEach(o=>{if(o&&!o.removed&&typeof o.a==='string'&&typeof o.b==='string')add(o.a,o.b,clampS(o.why,200))});
+ if(typeof S!=='undefined'&&S.sel&&!EM[S.sel])S.sel=null;
+}
 
 /* ---------- 상태 ---------- */
-const S={yaw:-0.62,pitch:0.6,zoom:1,gap:100,vis:LAYERS.map(()=>true),sel:null,selPhoto:null,hover:null,base:CONCEPT,baseName:null,placing:false,draft:null,photos:[],pane:'about'};
+const S={yaw:-0.62,pitch:0.6,zoom:1,gap:100,vis:LAYERS.map(()=>true),sel:null,selPhoto:null,hover:null,base:CONCEPT,baseName:null,placing:false,draft:null,photos:[],pane:'about',edit:null,view:'axo'};
+rebuild();
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
 let W=0,H=0,dpr=1,need=true;
 const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;need=true});ro.observe(stage);
@@ -230,7 +288,7 @@ function anchor(e){const g=e.g,y=LY(LI[e.L]);let p;
  if(g.t==='dot'||g.t==='ell')p=g.p;else if(g.t==='glow')p=g.p[0];else if(g.t==='bld'){const b=S.base.buildings.find(b=>b.k===g.k);p=b?cen(b.p):[0,0]}
  else if(g.t==='rail')p=[-6,0];else if(g.t==='derived')p=[60,-60];else if(g.t==='line')p=g.p[Math.floor(g.p.length/2)];else p=cen(g.p);return P(p[0],y,p[1])}
 function cen(p){let x=0,z=0;p.forEach(q=>{x+=q[0];z+=q[1]});return [x/p.length,z/p.length]}
-function related(id){if(!S.sel)return true;return id===S.sel||EM[S.sel].rel.includes(id)}
+function related(id){if(!S.sel||!EM[S.sel])return true;return id===S.sel||EM[S.sel].rel.includes(id)}
 
 function drawBuilding(b,y,col,dim,st){
  const h=b.h*hk(),pts=b.p,n=pts.length;const walls=[];
@@ -261,16 +319,16 @@ function draw(){
   if(L.id==='soil'){ctx.fillStyle='rgba(154,123,90,.12)';path(corners,y);ctx.fill();
    const imp=[...B.buildings.map(b=>b.p)];const e=EM.imperv,dim=!related('imperv');
    styled('pot','#7a6048',dim,()=>{imp.forEach(p=>{path(p,y);ctx.fill();ctx.stroke()});B.roads.forEach(r=>{ctx.lineWidth=r.w*sc;ctx.lineCap='round';path(r.p,y,false);ctx.strokeStyle=hexA('#7a6048',dim?.08:.25);ctx.stroke()})});
-   picks.push({id:'imperv',poly:imp.map(p=>proj(p,y))});
+   if(EM.imperv)picks.push({id:'imperv',poly:imp.map(p=>proj(p,y))});
    if(B===CONCEPT){ctx.fillStyle=hexA('#9a7b5a',.55);seed=5;for(let k=0;k<260;k++){const z=-195+R()*390,x=rx(z)+R()*(vx(z)-rx(z));const p=P(x,y,z);ctx.fillRect(p[0],p[1],1.6,1.6)}}}
   if(L.id==='urban'){
    B.roads.forEach(r=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(1,r.w*sc);ctx.strokeStyle='#e4ddcd';path(r.p,y,false);ctx.stroke();ctx.lineWidth=.7;ctx.strokeStyle='rgba(43,42,38,.35)';ctx.stroke()});
    const dimR=!related('rail');ctx.globalAlpha=dimR?.25:1;B.rails.forEach(r=>{ctx.lineWidth=1.6;ctx.strokeStyle='#5b5750';path(r,y,false);ctx.stroke()});
    if(B===CONCEPT){for(let z=-196;z<200;z+=7){const a=P(-16,y,z),b=P(4,y,z);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineWidth=.8;ctx.stroke()}}
-   ctx.globalAlpha=1;picks.push({id:'rail',lines:B.rails.map(r=>proj(r,y)),tol:8});
+   ctx.globalAlpha=1;if(EM.rail)picks.push({id:'rail',lines:B.rails.map(r=>proj(r,y)),tol:8});
    [...B.buildings].map(b=>({b,d:P(...[cen(b.p)[0],y,cen(b.p)[1]])[2]})).sort((u,v)=>u.d-v.d).forEach(({b})=>{
     const id=b.k==='dc'?'dc':b.k==='unit'?'units':(b.k==='home'||b.k==='school'||b.k==='care')?'homes':null;
-    const st=id?EM[id].st:'obs';const roof=drawBuilding(b,y,BCOL[b.k]||BCOL.bld,id?!related(id):!!S.sel,st);if(id)picks.push({id,poly:[roof,proj(b.p,y)]});
+    const ok=id&&EM[id];const st=ok?EM[id].st:'obs';const roof=drawBuilding(b,y,BCOL[b.k]||BCOL.bld,ok?!related(id):!!S.sel,st);if(ok)picks.push({id,poly:[roof,proj(b.p,y)]});
    });
   }
   if(L.id==='veg'&&B!==CONCEPT){B.green.forEach(p=>{path(p,y);ctx.fillStyle=hexA('#6f8a62',.3);ctx.fill()})}
@@ -284,12 +342,12 @@ function draw(){
  });
  // 연결선
  if(S.sel){const a=anchor(EM[S.sel]);EM[S.sel].rel.forEach(r=>{const e=EM[r];if(!S.vis[LI[e.L]])return;const b=anchor(e);ctx.strokeStyle='#b4532a';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);dotLabel(b,e.n,false)});dotLabel(a,EM[S.sel].n,true)}
- else{['otter','warbler','dc'].forEach(id=>{const e=EM[id];if(S.vis[LI[e.L]])dotLabel(anchor(e),e.n,false)})}
+ else{['otter','warbler','dc'].forEach(id=>{const e=EM[id];if(e&&S.vis[LI[e.L]])dotLabel(anchor(e),e.n,false)})}
  if(S.selPhoto){const ph=S.photos.find(p=>p.key===S.selPhoto);if(ph&&ph.el&&EM[ph.el]){const a=P(ph.x,LY(LI.urban)+34*hk()+10,ph.z),b=anchor(EM[ph.el]);ctx.strokeStyle='#b4532a';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);dotLabel(b,EM[ph.el].n,false)}}
 }
 function dotLabel(p,t,strong){ctx.beginPath();ctx.arc(p[0],p[1],strong?5:3.5,0,7);ctx.fillStyle='#b4532a';ctx.fill();ctx.font=(strong?'700 14px':'500 13px')+' "IBM Plex Sans KR",sans-serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#fbf8f1';ctx.lineJoin='round';ctx.strokeText(t,p[0]+8,p[1]-6);ctx.fillStyle=strong?'#b4532a':'#2b2a26';ctx.fillText(t,p[0]+8,p[1]-6)}
 function drawEl(e,y,col){
- const g=e.g,dim=!related(e.id),st=e.st;col=e.L==='air'?({sound:'#b4532a',railnoise:'#7a5c8a',heat:'#a8432f',light:'#c9a227'}[e.id]):e.L==='animal'?'#3f6b3a':e.L==='water'?'#3f6f91':col;
+ const g=e.g,dim=!related(e.id),st=e.st;col=e.L==='air'?({sound:'#b4532a',railnoise:'#7a5c8a',heat:'#a8432f',light:'#c9a227'}[e.id]||'#b4532a'):e.L==='animal'?'#3f6b3a':e.L==='water'?'#3f6f91':col;
  if(g.t==='poly'){styled(st,col,dim,()=>{path(g.p,y);ctx.fill();ctx.stroke()});picks.push({id:e.id,poly:[proj(g.p,y)]})}
  if(g.t==='hatch'){styled(st,col,dim,()=>{path(g.p,y);ctx.fill();ctx.stroke();ctx.save();path(g.p,y);ctx.clip();ctx.lineWidth=1;const c=P(...[cen(g.p)[0],y,cen(g.p)[1]]);for(let k=-80;k<80;k+=6){ctx.beginPath();ctx.moveTo(c[0]+k-60,c[1]-60);ctx.lineTo(c[0]+k+60,c[1]+60);ctx.stroke()}ctx.restore()});picks.push({id:e.id,poly:[proj(g.p,y)]})}
  if(g.t==='line'){ctx.globalAlpha=dim?.25:1;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(st==='pot'?[2,7]:[]);ctx.lineWidth=Math.max(2,g.w*sc);ctx.strokeStyle=hexA(col,st==='obs'?.55:.8);path(g.p,y,false);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;picks.push({id:e.id,lines:[proj(g.p,y)],tol:Math.max(6,g.w*sc/2)})}
@@ -318,7 +376,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),X=e.cli
  const k=pick(X,Y),tip=document.getElementById('tip');
  if(k&&!S.placing){tip.hidden=false;tip.style.left=X+'px';tip.style.top=Y+'px';tip.textContent=k.photo?(S.photos.find(p=>p.key===k.photo)?.place||'현장 사진'):EM[k.id].n;cv.style.cursor='pointer'}else{tip.hidden=true;cv.style.cursor=S.placing?'crosshair':''}});
 cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;const was=drag&&drag.moved;drag=null;cv.classList.remove('drag');if(was)return;
- if(S.placing){const [x,z]=unP(X,Y,LY(LI.urban));if(Math.abs(x)<=300&&Math.abs(z)<=200){S.draft={...(S.draft||{}),x:Math.round(x),z:Math.round(z)};endPlace();setPane('ph')}return}
+ if(S.placing){const pl=S.placing;const [x,z]=unP(X,Y,LY(LI[pl.L]));if(Math.abs(x)<=300&&Math.abs(z)<=200){endPlace();pl.done(Math.round(x),Math.round(z))}return}
  const k=pick(X,Y);if(k&&k.photo){S.selPhoto=k.photo;S.sel=null;setPane('ph')}else if(k){S.sel=k.id;S.selPhoto=null;setPane('el')}else{S.sel=null;S.selPhoto=null;render()}redraw()});
 cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(.5,Math.min(3,S.zoom*(e.deltaY<0?1.1:.9)));redraw()},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.placing){endPlace()}});
@@ -355,6 +413,8 @@ function render(){
   <p>하나의 땅을 여섯 장의 판으로 띄워 쌓은 분해 축측도입니다. 위에서부터 대기(01), 동물(02), 식생(03), 도시 환경(04), 토양(05), 수계(06) 순서이고 모든 판은 같은 범위와 좌표를 씁니다. 판을 합치면 한 장의 지도가 됩니다.</p>
   <p>요소를 누르면 그 요소와 이어진 다른 층의 요소가 주황 점선으로 연결됩니다. 연결선은 인터뷰와 팀 AcciMap에서 경로로 언급된 관계입니다. <b>영향이 확인되었다는 뜻은 아닙니다.</b></p>
   <p class="mute">조작: 드래그로 회전, 휠이나 +/− 로 확대, 왼쪽 아래 버튼으로 층을 켜고 끄기, 슬라이더로 층 간격 조절, 펼치기와 합치기.</p>
+  <h3>팀원과 함께 고치기</h3>
+  <p>이 GitHub 사이트에서는 화면에서 바로 편집할 수 없습니다. 저장소의 <code>index.html</code>에서 요소 목록(<code>const E0=[</code>)과 연결(<code>const REL0=[</code>)을 고치거나 팀이 함께 쓰는 Claude 버전 지도에서 편집하세요. 자세한 방법은 저장소 README에 있습니다.</p>
   <h3>근거 수준</h3>
   <div class="leg"><div>${legSvg('obs')}<span><b>관찰 기록</b> 현장조사나 인터뷰이가 직접 관찰한 것</span></div><div>${legSvg('lit')}<span><b>문헌·자료</b> 행정 자료, 문헌, 전문가 답변으로 확인한 것</span></div><div>${legSvg('pot')}<span><b>잠재·미검증</b> 영향이 있을 수 있으나 자료가 없는 것</span></div></div>
   <h3>공간 데이터</h3>
@@ -365,23 +425,74 @@ function render(){
   <p class="mute" style="margin-top:6px">고른 파일은 내 브라우저에서만 미리 보입니다. 모두에게 보이게 하려면 저장소에 <code>data/base.geojson</code> 이름으로 올리세요.</p>
   ${S.base!==CONCEPT?'<button class="btn" id="tocon">개념 모델로 되돌리기</button>':''}
   </details>
-  <h3>출처</h3><p class="mute">팀 분석 보드 인터뷰 01~11. 코드와 데이터는 GitHub 저장소에서 함께 고칩니다. 괄호 안 숫자는 인터뷰 번호입니다. 수달 흔적은 보호를 위해 구간 단위로만 표시합니다.</p>`;
+  <h3>출처</h3><p class="mute">팀 분석 보드 인터뷰 01~11. 괄호 안 숫자는 인터뷰 번호입니다. 수달 흔적은 보호를 위해 구간 단위로만 표시합니다.</p>`;
   const gj=document.getElementById('gj');if(gj)gj.onchange=()=>gj.files[0]&&importGeo(gj.files[0]);
   const tc=document.getElementById('tocon');if(tc)tc.onclick=async()=>{S.base=CONCEPT;S.baseName=null;badge();if(caps.editor&&caps.db){try{await caps.db.doc('config/base').delete()}catch(e){}}render();redraw()};
  }
  if(S.pane==='el'){
-  const e=S.sel&&EM[S.sel];
-  let h=e?`<h2>${esc(e.n)}</h2><p>${stTag(e.st)}<span class="mute">${esc(LAYERS[LI[e.L]].n)} 층</span></p><p>${esc(e.d)}</p><p class="mute">출처: ${esc(e.src)}</p><h3>연결된 요소</h3><div>${e.rel.map(r=>`<button class="el" data-e="${r}">${stTag(EM[r].st)}<b>${esc(EM[r].n)}</b><br><span class="mute">${esc(e.why[r]||'')}</span></button>`).join('')}</div>${relPhotos(e.id)}`:`<h2>비인간 요소</h2><p class="mute">지도나 목록에서 요소를 고르면 이어진 요소가 주황 점선으로 연결됩니다. 연결은 언급된 경로이며 확인된 영향이 아닙니다. 모든 요소의 위치는 개념 배치입니다.</p>`;
+  if(S.edit){renderEdit();return}
+  const e=S.sel&&EM[S.sel],cw=caps.canWrite;let h='';
+  if(e){h+=`<h2>${esc(e.n)}</h2><p>${stTag(e.st)}<span class="mute">${esc(LAYERS[LI[e.L]].n)} 층${e.custom?' · 팀원이 추가한 요소':''}</span></p><p>${esc(e.d)}</p><p class="mute">출처: ${esc(e.src||'적지 않음')}</p>${e.edited?`<p class="mute">마지막 수정: <span id="who">팀원</span> · ${esc(fmtT(e.edited.at))}</p>`:''}${cw?'<div class="row"><button class="btn" id="edit">이 요소 편집</button></div>':''}
+   <h3>연결된 요소</h3><div>${e.rel.length?e.rel.map(r=>`<button class="el" data-e="${r}">${stTag(EM[r].st)}<b>${esc(EM[r].n)}</b><br><span class="mute">${esc(e.why[r]||'')}</span></button>`).join(''):'<p class="mute">연결 없음</p>'}</div>${relPhotos(e.id)}`}
+  else h+=`<h2>비인간 요소</h2><p class="mute">지도나 목록에서 요소를 고르면 이어진 요소가 주황 점선으로 연결됩니다. 연결은 언급된 경로이며 확인된 영향이 아닙니다. 모든 요소의 위치는 개념 배치입니다.</p>`;
+  if(cw)h+=`<div class="row" style="margin:14px 0 4px"><button class="btn pri" id="addel">+ 새 요소 추가</button></div>`;
   h+=(e?'<h3 style="margin-top:26px">전체 요소</h3>':'')+[...LAYERS].reverse().map(L=>`<h3>${L.n}</h3>`+E.filter(x=>x.L===L.id).map(x=>`<button class="el${S.sel===x.id?' on':''}" data-e="${x.id}">${stTag(x.st)}${esc(x.n)}</button>`).join('')).join('');
-  pane.innerHTML=h;pane.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.e;S.selPhoto=null;const L=LI[EM[S.sel].L];if(!S.vis[L]){S.vis[L]=true;drawLyrs()}render();redraw();pane.scrollTop=0});
-  pane.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{S.selPhoto=b.dataset.ph;setPane('ph');redraw()});
+  const hid=E0.filter(b=>DB.el[b.id]&&DB.el[b.id].hidden);
+  if(cw&&hid.length)h+='<h3>숨긴 요소</h3>'+hid.map(b=>`<div class="erow"><span>${esc(b.n)}</span><button class="btn" data-unhide="${b.id}">다시 보이기</button></div>`).join('');
+  pane.innerHTML=h;
+  pane.querySelectorAll('[data-e]').forEach(bt=>bt.onclick=()=>{S.sel=bt.dataset.e;S.selPhoto=null;const L=LI[EM[S.sel].L];if(!S.vis[L]){S.vis[L]=true;drawLyrs()}render();redraw();pane.scrollTop=0});
+  pane.querySelectorAll('[data-ph]').forEach(bt=>bt.onclick=()=>{S.selPhoto=bt.dataset.ph;setPane('ph');redraw()});
+  pane.querySelectorAll('[data-unhide]').forEach(bt=>bt.onclick=async()=>{const id=bt.dataset.unhide;await dbSet('elements/'+id,{...DB.el[id],hidden:false});render()});
+  const ed=$e('edit');if(ed)ed.onclick=()=>{const o=DB.el[e.id]||{};S.edit={id:e.id,custom:!!e.custom,L:e.L,n:e.n,st:e.st,src:e.src||'',d:e.d||'',movable:!!e.custom||MOVABLE((E0.find(x=>x.id===e.id)||e).g.t),dx:+o.dx||0,dz:+o.dz||0,x:e.custom?e.g.p[0]:null,z:e.custom?e.g.p[1]:null};render()};
+  const ad=$e('addel');if(ad)ad.onclick=()=>{S.edit={id:null,custom:true,L:'animal',n:'',st:'pot',src:'',d:'',movable:true,x:null,z:null};render()};
+  if(e&&e.edited&&e.edited.by&&caps.user){const by=String(e.edited.by);caps.user.profiles([by]).then(ps=>{const w=$e('who');if(w)w.textContent=(ps&&ps[by]&&ps[by].name)||'팀원'}).catch(()=>{})}
  }
  if(S.pane==='ph')renderPhotos();
+}
+const $e=id=>document.getElementById(id);
+const fmtT=v=>v?new Date(+v).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+let toastT=0;function toast(m){const el=$e('toast');el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2200)}
+async function dbSet(path,data,msgEl){if(!caps.db){toast('이 화면에서는 저장할 수 없습니다.');return false}
+ try{const uid=caps.user?await caps.user.id().catch(()=>''):'';const full={...data,by:uid||'',at:Date.now()};await caps.db.doc(path).set(full);const [c,id]=path.split('/');(c==='elements'?DB.el:DB.rel)[id]=full;rebuild();redraw();toast('저장했습니다');return true}
+ catch(err){const m=err&&err.code==='not_granted'?'편집 권한이 없습니다.':'저장하지 못했습니다. 다시 시도해 주세요.';if(msgEl)msgEl.textContent=m;toast(m);return false}}
+async function dbDel(path){if(!caps.db)return false;try{await caps.db.doc(path).delete();const [c,id]=path.split('/');delete (c==='elements'?DB.el:DB.rel)[id];rebuild();redraw();toast('반영했습니다');return true}catch(err){toast('반영하지 못했습니다.');return false}}
+function renderEdit(){
+ const d=S.edit,isNew=!d.id,builtin=d.id&&!d.custom;
+ let h=`<h2>${isNew?'새 요소 추가':'요소 편집'}</h2><p class="mute">확인된 내용만 적어 주세요. 출처에는 인터뷰 번호나 문헌을 적습니다. 자료가 없으면 근거 수준을 잠재·미검증으로 둡니다.</p>
+ <form id="ef"><label>이름<input type="text" id="en" maxlength="60" value="${esc(d.n)}"></label>
+ <label>층<select id="eL" ${builtin?'disabled':''}>${[...LAYERS].reverse().map(L=>`<option value="${L.id}" ${d.L===L.id?'selected':''}>${L.n}</option>`).join('')}</select></label>
+ <label>근거 수준<select id="est">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${d.st===k?'selected':''}>${v[0]}</option>`).join('')}</select></label>
+ <label>출처<input type="text" id="esrc" maxlength="200" value="${esc(d.src)}" placeholder="예: 11 한국수달연구센터"></label>
+ <label>설명<textarea id="ed" maxlength="1200">${esc(d.d)}</textarea></label>
+ <div class="row"><button type="button" class="btn" id="epos" ${d.movable?'':'disabled'}>지도에서 위치 고르기</button><span class="mute">${!d.movable?'건물과 철도는 공간 바탕이라 옮길 수 없습니다':d.custom?(d.x!=null?`위치 (${d.x}, ${d.z})`:'위치를 골라 주세요'):(d.moved?'새 위치 지정됨':'현재 위치 유지')}</span></div>
+ <div class="row"><button class="btn pri" id="esave">저장</button><button type="button" class="btn" id="ecancel">취소</button></div><p class="mute" id="emsg"></p></form>`;
+ const e=d.id&&EM[d.id];
+ if(e){h+='<h3>연결</h3>'+(e.rel.length?e.rel.map(r=>`<div class="erow"><span><b>${esc(EM[r].n)}</b><br><span class="mute">${esc(e.why[r]||'')}</span></span><button type="button" class="btn" data-unlink="${r}">끊기</button></div>`).join(''):'<p class="mute">연결 없음</p>');
+  h+=`<div style="display:grid;gap:6px;margin-top:10px"><select id="rt"><option value="">연결할 요소 고르기</option>${E.filter(x=>x.id!==d.id&&!e.rel.includes(x.id)).map(x=>`<option value="${x.id}">${esc(LAYERS[LI[x.L]].n)} · ${esc(x.n)}</option>`).join('')}</select><input type="text" id="rw" maxlength="200" placeholder="연결 근거 (예: 소음은 없는 편이 낫다(11))"><button type="button" class="btn" id="rlink">연결 추가</button></div>`;
+  h+=`<h3>기타</h3><div class="row">${builtin&&DB.el[d.id]?'<button type="button" class="btn" id="ereset">원래 내용으로 되돌리기</button>':''}<button type="button" class="btn" id="edel">${d.custom?'요소 삭제':'지도에서 숨기기'}</button></div>`}
+ pane.innerHTML=h;
+ const keep=()=>{d.n=$e('en').value;d.L=$e('eL').value;d.st=$e('est').value;d.src=$e('esrc').value;d.d=$e('ed').value};
+ $e('ecancel').onclick=()=>{S.edit=null;endPlace();render()};
+ $e('epos').onclick=()=>{keep();startPlace(d.L,`${LAYERS[LI[d.L]].n} 층에서 위치를 누르세요 · Esc 취소`,(x,z)=>{if(d.custom){d.x=x;d.z=z}else{const a=baseAnchor(d.id);d.dx=x-a[0];d.dz=z-a[1];d.moved=true}render();redraw()})};
+ $e('ef').onsubmit=async ev=>{ev.preventDefault();keep();const msg=$e('emsg');
+  if(!d.n.trim()){msg.textContent='이름을 적어 주세요.';return}
+  if(d.custom&&d.x==null){msg.textContent='지도에서 위치를 골라 주세요.';return}
+  const base={n:d.n.trim(),st:d.st,src:d.src.trim(),d:d.d.trim()};
+  const id=d.id||('c'+Date.now().toString(36));
+  const data=d.custom?{custom:true,L:d.L,...base,x:d.x,z:d.z}:{...base,dx:d.dx||0,dz:d.dz||0,hidden:false};
+  if(await dbSet('elements/'+id,data,msg)){S.edit=null;S.sel=id;render()}};
+ if(e){
+  pane.querySelectorAll('[data-unlink]').forEach(bt=>bt.onclick=async()=>{keep();const r=bt.dataset.unlink;await dbSet('relations/'+rk(d.id,r),{a:d.id,b:r,removed:true});render()});
+  $e('rlink').onclick=async()=>{keep();const tg=$e('rt').value,w=$e('rw').value.trim();if(!tg){$e('emsg').textContent='연결할 요소를 골라 주세요.';return}await dbSet('relations/'+rk(d.id,tg),{a:d.id,b:tg,why:w||'근거 미기재',removed:false});render()};
+  const rs=$e('ereset');if(rs)rs.onclick=async()=>{await dbDel('elements/'+d.id);S.edit=null;render()};
+  const dl=$e('edel');dl.onclick=async()=>{if(!dl.dataset.c){dl.dataset.c=1;dl.textContent='한 번 더 누르면 '+(d.custom?'삭제':'숨김');return}
+   if(d.custom)await dbDel('elements/'+d.id);else await dbSet('elements/'+d.id,{...(DB.el[d.id]||{}),hidden:true});S.edit=null;S.sel=null;render();redraw()};
+ }
 }
 function relPhotos(id){const ps=S.photos.filter(p=>p.el===id);if(!ps.length)return '';return `<h3>관련 현장 사진</h3><div class="thumbs">${ps.map(p=>`<button data-ph="${esc(p.key)}"><img src="${esc(p.src)}" alt="${esc(p.place)}"></button>`).join('')}</div>`}
 function renderPhotos(){
  const sel=S.photos.find(p=>p.key===S.selPhoto);let h='';
- if(sel){h+=`<div class="ph"><img src="${esc(sel.src)}" alt="${esc(sel.place)}"><div><b>${esc(sel.place||'장소명 없음')}</b>${sel.el&&EM[sel.el]?`<p style="margin:4px 0">${stTag(EM[sel.el].st)}${esc(EM[sel.el].n)}</p>`:''}<p style="margin:4px 0">${esc(sel.note||'')}</p>${sel.local?'<p class="mute">내 브라우저에서만 보이는 미리보기입니다.</p>':''}${caps.editor&&!sel.local?`<button class="btn" id="delph">사진 삭제</button>`:''}</div></div>`}
+ if(sel){h+=`<div class="ph"><img src="${esc(sel.src)}" alt="${esc(sel.place)}"><div><b>${esc(sel.place||'장소명 없음')}</b>${sel.el&&EM[sel.el]?`<p style="margin:4px 0">${stTag(EM[sel.el].st)}${esc(EM[sel.el].n)}</p>`:''}<p style="margin:4px 0">${esc(sel.note||'')}</p>${sel.local?'<p class="mute">이 화면에서만 보이는 미리보기입니다.</p>':''}${caps.editor&&!sel.local?`<button class="btn" id="delph">사진 삭제</button>`:''}</div></div>`}
  h+=`<h2>현장 사진</h2><p class="mute">연구팀이 독산동에서 직접 찍은 사진만 올립니다. 사진은 도시 환경 층의 핀으로 표시되고 핀을 누르면 여기에 열립니다.</p><p class="mute">수달 흔적 사진은 정확한 지점 대신 교량이나 구간 단위로 위치를 찍어 주세요. 위치가 알려지면 사람이 몰려 방해가 될 수 있습니다.</p>`;
  if(S.photos.length)h+=`<div class="thumbs" style="margin-bottom:10px">${S.photos.map(p=>`<button data-ph="${esc(p.key)}" class="${p.key===S.selPhoto?'on':''}"><img src="${esc(p.src)}" alt="${esc(p.place)}"></button>`).join('')}</div>`;
  const canUp=false;
@@ -402,11 +513,12 @@ function renderPhotos(){
  pf.onchange=()=>{if(pf.files[0]){keep();S.draft.file=pf.files[0];renderPhotos()}};
  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
  drop.ondrop=e=>{e.preventDefault();const f=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(f){keep();S.draft.file=f;renderPhotos()}};
- document.getElementById('pick').onclick=()=>{keep();S.placing=true;document.getElementById('placebar').hidden=false;if(!S.vis[LI.urban]){S.vis[LI.urban]=true;drawLyrs();redraw()}};
+ document.getElementById('pick').onclick=()=>{keep();startPlace('urban','도시 환경 층에서 사진 위치를 누르세요 · Esc 취소',(x,z)=>{S.draft={...(S.draft||{}),x,z};setPane('ph')})};
  document.getElementById('pf').onsubmit=e=>{e.preventDefault();keep();savePhoto()};
  const cp=document.getElementById('cpy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S.snippet,null,2));cp.textContent='복사됨'}catch(e){cp.textContent='직접 선택해 복사하세요'}};
  const del=document.getElementById('delph');if(del)del.onclick=()=>{if(del.dataset.c){deletePhoto(sel)}else{del.dataset.c=1;del.textContent='한 번 더 누르면 삭제됩니다'}};
 }
+function startPlace(L,msg,done){S.placing={L,done};const pb=document.getElementById('placebar');pb.textContent=msg;pb.hidden=false;const i=LI[L];if(!S.vis[i]){S.vis[i]=true;drawLyrs()}redraw()}
 function endPlace(){S.placing=false;document.getElementById('placebar').hidden=true;cv.style.cursor=''}
 async function savePhoto(){
  const d=S.draft,msg=document.getElementById('pmsg');if(!d||!d.file)return;
@@ -449,6 +561,12 @@ async function importGeo(file){
 function alertPane(t){const p=document.createElement('p');p.className='warn';p.textContent=t;pane.prepend(p)}
 function badge(){document.getElementById('basebadge').textContent=S.base===CONCEPT?'개념 모델 · 실제 공간정보 아님':'바탕: 가져온 OSM 데이터 · 비인간 요소 위치는 개념'}
 
+/* ---------- 보기 전환 ---------- */
+function setView(v){S.view=v;const axo=v==='axo';document.querySelectorAll('.vw').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ cv.hidden=!axo;$e('ctl').hidden=!axo;$e('hint').hidden=!axo;$e('alt').hidden=axo;$e('ptabs').hidden=!axo;pane.hidden=!axo;$e('v_side').hidden=axo;
+ endPlace();if(axo)redraw();else if(window.__ALT)window.__ALT[v]()}
+$e('views').addEventListener('click',ev=>{const b=ev.target.closest('.vw');if(b)setView(b.dataset.v)});
+
 /* ---------- 저장소 파일 불러오기 ---------- */
 render();
 (async()=>{
@@ -459,6 +577,135 @@ render();
 })();
 }
 </script>
+<script>
+{
+const fig=document.getElementById('v_fig'),side=document.getElementById('v_side');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s);
+let view='heat';
+/* ---------- A 히트맵 (축측도와 같은 개념 배치) ---------- */
+const H={layer:'sound',dir:'river'};
+const SCL=1.5,TX=x=>(x+300)*SCL,TZ=z=>(z+200)*SCL;
+const rxF=z=>-205+14*Math.sin(z/70),vxF=z=>-150+10*Math.sin(z/90);
+const DCP=[[-120,-70],[-40,-70],[-40,-10],[-60,-10],[-60,50],[-120,50]];
+const HOMES=[[[60,-188],[150,-188],[150,-164],[60,-164]],[[180,-188],[285,-188],[285,-164],[180,-164]],[[60,-130],[140,-130],[140,-106],[84,-106],[84,-70],[60,-70]],[[180,-130],[285,-130],[285,-106],[180,-106]],[[180,-60],[285,-60],[285,-36],[180,-36]],[[60,-30],[150,-30],[150,-6],[60,-6]],[[180,10],[285,10],[285,34],[180,34]],[[60,40],[150,40],[150,64],[60,64]],[[50,125],[150,125],[150,150],[95,150],[95,188],[50,188]],[[205,140],[280,140],[280,185],[205,185]]];
+const LAMPS=[[-80,-10,48],[-142,-120,30],[-142,70,30]];
+const inP=(x,z,p)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const [xi,zi]=p[i],[xj,zj]=p[j];if(((zi>z)!==(zj>z))&&(x<(xj-xi)*(z-zi)/(zj-zi)+xi))c=!c}return c};
+function val(x,z,l,dir){
+ const sx=dir==='river'?-124:-36,sz=-30,dx=x-sx,dz=z-sz,d=Math.hypot(dx,dz);
+ const facing=dir==='river'?dx<0:dx>0,ang=Math.abs(Math.atan2(dz,Math.abs(dx))),cone=facing?(ang<0.6?1:.55):.3;
+ const s=Math.exp(-d/150)*cone,rail=(x>-32&&x<20)?.55:0,h=Math.exp(-d/90)*cone;
+ let g=0;LAMPS.forEach(([a,b,r])=>g+=Math.exp(-((x-a)**2+(z-b)**2)/(2*r*r)));
+ const v={sound:Math.min(1,s+rail),heat:Math.min(1,h),light:Math.min(1,g)};v.all=(v.sound+v.heat+v.light)/3;return v[l]}
+const ramp=t=>{const st=[[251,238,228],[242,185,143],[224,122,67],[168,57,26]];const p=Math.min(.999,Math.max(0,t))*3,i=Math.floor(p),f=p-i;const a=st[i],b=st[i+1];return `rgb(${a.map((c,k)=>Math.round(c+(b[k]-c)*f)).join(',')})`};
+const zone=(x,z)=>x<rxF(z)?'안양천':x<vxF(z)?'하천변':inP(x,z,DCP)?'데이터센터':(x>-32&&x<20)?'철도 주변':x>25?'주거지':'기타';
+const STEP=10;
+function avg(l,dir,zn){let s=0,n=0;for(let z=-200+STEP/2;z<200;z+=STEP)for(let x=-300+STEP/2;x<300;x+=STEP){if(zone(x,z)===zn){s+=val(x,z,l,dir);n++}}return n?Math.round(100*s/n):0}
+const LN={sound:'소리(실외기+철도)',heat:'폐열',light:'야간 조명',all:'종합'};
+function heat(){
+ $('v_t').textContent='노출 히트맵: 실외기 방향이 바뀌면 부담도 옮겨갑니다';
+ $('v_st').textContent='축측도와 같은 개념 배치 위에 소리, 폐열, 야간 조명이 어디까지 닿을 수 있는지 그렸습니다. 오른쪽에서 실외기 방향을 바꿔보세요.';
+ $('v_nt').textContent='노출 값은 거리 감쇠로 만든 가상 지수(0~100)입니다. 실제 실외기 위치와 소음 수준은 공개되지 않았습니다(05). 칸에 마우스를 올리면 값이 보입니다.';
+ let cells='';const cw=STEP*SCL;
+ for(let z=-200;z<200;z+=STEP)for(let x=-300;x<300;x+=STEP){const v=val(x+STEP/2,z+STEP/2,H.layer,H.dir);cells+=`<rect x="${TX(x)}" y="${TZ(z)}" width="${cw+.3}" height="${cw+.3}" fill="${ramp(v)}" data-v="${Math.round(v*100)}" data-z="${zone(x+STEP/2,z+STEP/2)}"/>`}
+ const pth=(pts,close=true)=>'M'+pts.map(([x,z])=>TX(x).toFixed(1)+','+TZ(z).toFixed(1)).join(' L')+(close?'Z':'');
+ const zs=[];for(let z=-200;z<=200;z+=10)zs.push(z);
+ const ux=H.dir==='river'?-128:-40;const units=[-52,-30,-8,14].map(z=>`<rect x="${TX(ux)}" y="${TZ(z)}" width="${8*SCL}" height="${12*SCL}" fill="var(--ink)"/>`).join('');
+ fig.innerHTML=`<svg viewBox="0 0 900 600" id="hs"><g>${cells}</g>
+ <g fill="none" stroke="var(--ink)" stroke-width="1.4" opacity=".75"><path d="${pth(zs.map(z=>[rxF(z),z]),false)}" stroke="var(--blue)" stroke-width="3"/><path d="${pth(zs.map(z=>[vxF(z),z]),false)}" stroke="var(--eco)" stroke-dasharray="6 5"/><path d="${pth(DCP)}"/>${HOMES.map(h=>`<path d="${pth(h)}"/>`).join('')}<line x1="${TX(-12)}" x2="${TX(-12)}" y2="600"/><line x1="${TX(0)}" x2="${TX(0)}" y2="600"/></g>${units}
+ <g font-size="15" font-weight="700"><text x="${TX(-255)}" y="${TZ(0)}" text-anchor="middle" class="halo" fill="var(--blue)">안양천</text><text x="${TX(-178)}" y="${TZ(-180)}" text-anchor="middle" class="halo" fill="var(--eco)">하천변</text><text x="${TX(-85)}" y="${TZ(-20)}" text-anchor="middle" class="halo" fill="var(--ink)">데이터센터</text><text x="${TX(-6)}" y="${TZ(190)}" text-anchor="middle" class="halo" fill="var(--ink)">철도</text><text x="${TX(170)}" y="${TZ(100)}" text-anchor="middle" class="halo" fill="var(--ink)">주거지</text></g>
+ <g id="hov" pointer-events="none"></g></svg>`;
+ const sv=$('hs');
+ sv.addEventListener('mousemove',e=>{const r=e.target;if(r.tagName!=='rect'||!r.dataset.v)return;const x=+r.getAttribute('x'),y=+r.getAttribute('y');$('hov').innerHTML=`<rect x="${x}" y="${y}" width="${cw}" height="${cw}" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="${Math.min(x+20,780)}" y="${Math.max(y,18)}" font-size="14" font-weight="700" class="halo" fill="var(--ink)">${r.dataset.z} · ${r.dataset.v}</text>`});
+ sv.addEventListener('mouseleave',()=>$('hov').innerHTML='');
+ const zr=avg(H.layer,'river','하천변'),zh=avg(H.layer,'river','주거지'),wr=avg(H.layer,'home','하천변'),wh=avg(H.layer,'home','주거지');
+ const cur=H.dir==='river'?[zr,zh]:[wr,wh];
+ side.innerHTML=`<div><h3>레이어</h3><div class="vctl">${Object.keys(LN).map(k=>`<button class="pill" data-l="${k}" aria-pressed="${H.layer===k}">${LN[k]}</button>`).join('')}</div></div>
+ <div><h3>실외기 방향 (가정)</h3><div class="vctl"><button class="pill" data-d="river" aria-pressed="${H.dir==='river'}">하천 쪽</button><button class="pill" data-d="home" aria-pressed="${H.dir==='home'}">주거지 쪽</button></div></div>
+ <div><h3>구역별 평균 노출 (가상 지수)</h3><div class="kpi"><div><b>${cur[0]}</b><span>하천변</span></div><div><b>${cur[1]}</b><span>주거지</span></div></div></div>
+ <div><div class="ramp"></div><div class="rampl"><span>낮음</span><span>높음</span></div></div>
+ <div class="det"><h4>이 그림이 말하는 것</h4><p>같은 설비라도 실외기를 하천 쪽에 두면 하천변 지수가 ${zr}, 주거지 쪽에 두면 ${wr}입니다. 주민 소음 기준만 강조하면 부담이 말하지 못하는 쪽으로 옮겨갈 수 있습니다(의도치 않은 결과 UC2). 실제 노출 수준을 보여주는 그림이 아닙니다.</p><p><span class="vst s-no">모름</span>실외기 배치와 소음 수준은 미공개(05)</p><p><span class="vst s-talk">진술</span>수달은 소음과 빛이 없는 편이 낫다(11)</p></div>`;
+ side.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{H.layer=b.dataset.l;heat()});
+ side.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{H.dir=b.dataset.d;heat()});
+}
+/* ---------- B 매트릭스 ---------- */
+const COLS=['저주파 소음','폐열','야간 조명','배수와 수온','기존 압력'];
+const ROWS=['수달','개개비','곤충','물고기','하천변 식생','안양천(물)'];
+const S={ok:['확인','s-ok','var(--ok)'],talk:['진술·우려','s-talk','var(--talk)'],no:['모름','s-no','var(--no)'],low:['영향 작음','s-low','var(--low)']};
+const M={
+'수달':[['no','연구 없이 단정할 수 없다. 처음엔 피하다 익숙해지면 다시 오지만 없는 편이 낫다(11)'],['no','폐열이 수달 이동에 주는 영향 자료 없음'],['no','야간 조명이 수달 이동에 주는 영향 자료 없음(P7, 11)'],['low','공랭식이라 냉각수 배출 영향은 작음(07). 개체 수 자료는 없음(11)'],['ok','3년 추적으로 안양천 방문은 영상으로 확인(07). 수컷은 약 10km를 오감(11)']],
+'개개비':[['no','복원지(개개비 유도지)에 주는 소음 영향 데이터 없음(P7)'],['no','하천변 미기후 변화가 복원지에 주는 영향 자료 없음'],['no','야간 조명이 복원지에 주는 영향 데이터 없음(P7)'],['low','공랭식이라 직접 영향은 작음(07)'],['talk','목표종이 현장조사 없이 문헌만으로 정해짐(08). 현재 서식 현황은 모름']],
+'곤충':[['no','곤충에 대한 저주파 영향 자료 없음'],['no','자료 없음'],['no','자료 없음'],['low','직접 영향 작음'],['ok','곤충 개체수 급감(07). 메뚜기는 법으로 지킬 수단이 없음(07)']],
+'물고기':[['no','자료 없음'],['low','공랭식이라 수온 경로는 작음(07)'],['no','자료 없음'],['talk','냉각수를 쓰면 수온이 올라 물고기와 새가 떠날 수 있다는 진술(07). 독산동은 공랭식'],['ok','약 30종에서 6~7종으로 단순화(07)']],
+'하천변 식생':[['low','직접 영향 작음'],['no','폐열이 하천변 미기후에 주는 영향 검토되지 않음(P6)'],['no','자료 없음'],['no','빗물과 보조 용수 배수 경로 미공개'],['talk','과도한 예초와 도로로 노출됨. "나에게 옷을 좀 입혀다오"(07)']],
+'안양천(물)':[['low','해당 적음'],['no','자료 없음'],['low','해당 적음'],['no','데이터센터의 수온 기여는 모름. 상류 비교 지점이 있어야 구분 가능'],['ok','유량의 약 70%가 재이용수이고 21~23℃(07)']]
+};
+const B={sel:[0,0]};
+function mx(){
+ $('v_t').textContent='근거 매트릭스: 영향이 없는 게 아니라 지식이 없습니다';
+ const flat=ROWS.flatMap(r=>M[r].slice(0,4));const nNo=flat.filter(c=>c[0]==='no').length;
+ $('v_st').textContent=`데이터센터가 만드는 네 가지 경로 × 비인간 여섯 존재. ${flat.length}칸 중 ${nNo}칸이 "모름"입니다. 칸을 누르면 근거가 보입니다.`;
+ $('v_nt').textContent='괄호 안은 팀 보드 인터뷰 번호와 AcciMap 요인입니다. "기존 압력"은 데이터센터와 무관하게 이미 있는 스트레스입니다.';
+ const lw=118,cw=128,rh=62,top=56,Wd=lw+cw*5+16,Hd=top+rh*ROWS.length+10;
+ let g='';
+ COLS.forEach((c,i)=>g+=`<text x="${lw+cw*i+cw/2+(i===4?12:0)}" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="${i===4?'var(--mute)':'var(--ink)'}">${c}</text>`);
+ g+=`<line x1="${lw+cw*4+6}" x2="${lw+cw*4+6}" y1="14" y2="${Hd-6}" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>`;
+ ROWS.forEach((r,j)=>{const y=top+rh*j;g+=`<text x="${lw-14}" y="${y+rh/2+5}" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">${r}</text>`;
+  M[r].forEach((c,i)=>{const x=lw+cw*i+(i===4?12:0);const s=S[c[0]];const sel=B.sel[0]===j&&B.sel[1]===i;
+   const fill=c[0]==='no'?'url(#hn)':s[2];
+   g+=`<g class="cell" data-r="${j}" data-c="${i}" style="cursor:pointer"><rect x="${x+4}" y="${y+4}" width="${cw-8}" height="${rh-8}" rx="8" fill="${fill}" ${c[0]==='no'?'stroke="var(--no)" stroke-width="1.5"':''} opacity="${c[0]==='low'?1:.9}"/>${sel?`<rect x="${x+1}" y="${y+1}" width="${cw-2}" height="${rh-2}" rx="10" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`:''}<text x="${x+cw/2}" y="${y+rh/2+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${c[0]==='ok'||c[0]==='talk'?'#fff':'var(--ink)'}">${c[0]==='no'?'?':s[0]}</text></g>`})});
+ fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${Hd}"><defs><pattern id="hn" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--panel)"/><line y2="8" stroke="var(--no)" stroke-width="2"/></pattern></defs>${g}</svg>`;
+ fig.querySelectorAll('.cell').forEach(el=>el.onclick=()=>{B.sel=[+el.dataset.r,+el.dataset.c];mx()});
+ const [j,i]=B.sel,c=M[ROWS[j]][i],s=S[c[0]];
+ const cnt=k=>flat.filter(x=>x[0]===k).length;
+ side.innerHTML=`<div><h3>데이터센터 경로 ${flat.length}칸</h3><div class="kpi"><div><b>${cnt('no')}</b><span>모름</span></div><div><b>${cnt('ok')+cnt('talk')}</b><span>확인 또는 진술 (기존 압력 제외)</span></div></div></div>
+ <div class="vleg">${Object.values(S).map(s=>`<span><i style="background:${s[2]}"></i>${s[0]}</span>`).join('')}</div>
+ <div class="det"><h4>${ROWS[j]} × ${COLS[i]}</h4><p><span class="vst ${s[1]}">${s[0]}</span></p><p>${esc(c[1])}</p><p style="color:var(--mute)">개입안 연결: ${c[0]==='no'?'모름 칸은 개입안 4 시민 모니터링의 측정 항목이 되고 개입안 3 대변인석 의견서에 "확인되지 않음"으로 적습니다.':c[0]==='ok'?'확인된 기존 압력은 기준선으로 기록해 데이터센터 영향과 구분합니다.':'진술은 의견서에 추정으로 구분해 적습니다.'}</p></div>`;
+}
+/* ---------- C 단면도 ---------- */
+const Z=[['주거지',0,.22],['철도',.22,.3],['데이터센터',.3,.5],['하천변',.5,.74],['안양천',.74,1]];
+const TR=[
+ {n:'소리',c:'var(--acc)',p:[.3,.35,.9,.6,.8,.65,.45,.3,.25],sure:false,part:1,txt:'철도 소음은 확인(02, 03). 실외기 저주파는 방향과 수준을 모름(05)'},
+ {n:'폐열',c:'#c0392b',p:[.05,.08,.15,.5,.7,.45,.2,.08,.04],sure:false,txt:'하천변으로 향하는 폐열 영향이 검토되지 않음(07)'},
+ {n:'야간 조명',c:'#d9a512',p:[.45,.45,.5,.6,.65,.5,.3,.15,.1],sure:false,txt:'조명이 복원지와 수달 이동에 주는 영향 자료 없음(11)'},
+ {n:'수온',c:'var(--blue)',p:[0,0,0,0,0,.1,.7,.75,.75],sure:true,txt:'재이용수 약 70%로 21~23℃는 확인(07). 데이터센터 기여는 작음(공랭식)'}
+];
+const BIO=[['수달',.6,1,'ok','흔적 구간. 방문은 영상으로 확인(07). 개체 수 모름(11)'],['개개비',.55,.74,'talk','복원 목표종(08). 현재 서식 모름'],['곤충',.52,.76,'ok','개체수 급감(07)'],['물고기',.74,1,'ok','약 30종 → 6~7종(07)']];
+const T={z:3};
+function tr(){
+ $('v_t').textContent='단면도: 주거지에서 안양천까지 한 줄로 자른 그림';
+ $('v_st').textContent='가로축은 주거지에서 하천까지의 순서입니다. 위는 건물 단면, 가운데는 압력의 세기, 아래는 그 구역에 사는 비인간입니다. 구역을 눌러보세요.';
+ $('v_nt').textContent='세기 곡선은 개념을 보여주는 가상 값입니다. 점선은 자료가 없는 압력, 실선은 확인된 압력입니다. 거리는 실측 전이라 구역 순서로만 표시했습니다.';
+ const Wd=900,lx=100,rx=880,X=t=>lx+(rx-lx)*t,top=20,secH=110,bandH=56,b0=top+secH+18,bioY=b0+TR.length*bandH+20,Hd=bioY+BIO.length*30+20;
+ let g='';
+ Z.forEach((z,i)=>{const sel=T.z===i;g+=`<rect x="${X(z[1])}" y="${top}" width="${X(z[2])-X(z[1])}" height="${Hd-top-6}" fill="${sel?'color-mix(in srgb,var(--acc) 9%,transparent)':i%2?'var(--soft)':'transparent'}" class="zn" data-i="${i}" style="cursor:pointer"/>`;g+=`<text x="${(X(z[1])+X(z[2]))/2}" y="${top+secH+10}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" pointer-events="none">${z[0]}</text>`});
+ // 단면
+ const gy=top+secH-14;
+ g+=`<g pointer-events="none"><line x1="${lx}" x2="${rx}" y1="${gy}" y2="${gy}" stroke="var(--ink)" stroke-width="1.5"/>
+ ${[[.03,70],[.08,92],[.13,60]].map(([t,h])=>`<rect x="${X(t)}" y="${gy-h}" width="34" height="${h}" fill="var(--home)"/>`).join('')}
+ <rect x="${X(.32)}" y="${gy-78}" width="${X(.46)-X(.32)}" height="78" fill="var(--bld)"/>${[0,1,2].map(k=>`<rect x="${X(.46)}" y="${gy-66+k*20}" width="12" height="12" fill="var(--ink)"/>`).join('')}
+ <rect x="${X(.235)}" y="${gy-6}" width="${X(.285)-X(.235)}" height="6" fill="var(--mute)"/>
+ ${[.55,.6,.64,.68,.71].map((t,k)=>`<path d="M${X(t)},${gy} q4,-${24+k%2*10} 10,-${34+k%3*8}" stroke="var(--eco)" stroke-width="3" fill="none"/>`).join('')}
+ <path d="M${X(.74)},${gy} Q${X(.87)},${gy+22} ${X(1)},${gy}" fill="var(--river)"/></g>`;
+ TR.forEach((r,k)=>{const y0=b0+k*bandH,yb=y0+bandH-10;const pts=r.p.map((v,i)=>[X(i/(r.p.length-1)),yb-v*(bandH-18)]);
+  const d='M'+pts.map(p=>p.join(',')).join(' L');
+  g+=`<g pointer-events="none"><text x="${lx-12}" y="${y0+bandH/2+4}" text-anchor="end" font-size="14" font-weight="700" fill="${r.c}">${r.n}</text><path d="${d} L${rx},${yb} L${lx},${yb}Z" fill="${r.c}" opacity=".14"/><path d="${d}" fill="none" stroke="${r.c}" stroke-width="2.5" ${r.sure?'':'stroke-dasharray="7 5"'}/><line x1="${lx}" x2="${rx}" y1="${yb}" y2="${yb}" stroke="var(--line)"/></g>`});
+ BIO.forEach((b,k)=>{const y=bioY+k*30;g+=`<g pointer-events="none"><text x="${lx-12}" y="${y+5}" text-anchor="end" font-size="14" font-weight="700" fill="var(--eco)">${b[0]}</text><rect x="${X(b[1])}" y="${y-8}" width="${X(b[2])-X(b[1])}" height="16" rx="8" fill="var(--eco)" opacity="${b[3]==='ok'?.75:.35}"/></g>`});
+ fig.innerHTML=`<svg viewBox="0 0 ${Wd} ${Hd}">${g}</svg>`;
+ fig.querySelectorAll('.zn').forEach(el=>el.onclick=()=>{T.z=+el.dataset.i;tr()});
+ const z=Z[T.z],mid=(z[1]+z[2])/2;
+ const here=TR.map(r=>{const i=Math.round(mid*(r.p.length-1));return [r,r.p[i]]}).filter(x=>x[1]>.2);
+ const bio=BIO.filter(b=>b[1]<z[2]&&b[2]>z[1]);
+ side.innerHTML=`<div><h3>구역 선택</h3><div class="vctl">${Z.map((q,i)=>`<button class="pill" data-z="${i}" aria-pressed="${T.z===i}">${q[0]}</button>`).join('')}</div></div>
+ <div class="det"><h4>${z[0]}에 닿는 압력</h4>${here.length?here.map(([r])=>`<p><span class="vst ${r.sure?'s-ok':r.part?'s-talk':'s-no'}">${r.sure?'확인':r.part?'일부 확인':'모름'}</span>${r.n}: ${r.txt}</p>`).join(''):'<p>큰 압력 없음</p>'}</div>
+ <div class="det"><h4>${z[0]}에 사는 비인간</h4>${bio.length?bio.map(b=>`<p><span class="vst ${b[3]==='ok'?'s-ok':'s-talk'}">${b[3]==='ok'?'확인':'진술'}</span>${b[0]}: ${b[4]}</p>`).join(''):'<p>이 구역에 기록된 비인간 자료 없음</p>'}</div>
+ <div class="det"><h4>읽는 법</h4><p>하천변은 압력 곡선 세 개와 비인간 막대 세 개가 겹치는 유일한 구역입니다. 그런데 이 구역의 압력은 모두 점선, 즉 자료가 없습니다.</p></div>`;
+ side.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{T.z=+b.dataset.z;tr()});
+}
+window.__ALT={heat,mx,tr};
+}
+</script>
+
 
 </body>
 </html>

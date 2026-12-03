@@ -13,7 +13,7 @@
 
 | 바꿀 것 | 파일 |
 |---|---|
-| 화면, 비인간 요소, 연결 관계 | `index.html` (요소 목록은 `const E=[`, 연결은 `const REL=[`) |
+| 화면, 비인간 요소, 연결 관계 | `index.html` (요소 목록은 `const E0=[`, 연결은 `const REL0=[`) |
 | 현장 사진 | `photos/` 폴더와 `photos/photos.json` |
 | 실제 지도 바탕 | `data/base.geojson` |
 
