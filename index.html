@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>비인간 생태 관계 지도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-exhibition: 연구 기반 디지털 전시
+   IDEA 조경 설계도의 분해 축측 투영도. 같은 땅을 여섯 장의 반투명 판으로 띄워 쌓음
+   PICTURE 화면 70% 이상을 차지하는 회전 가능한 6층 축측도
+   COLOUR 아이보리 #f3efe4, 먹 #2b2a26, 저채도 녹색 #6f8a62, 청색 #5d84a0, 흙색 #9a7b5a, 강조 #b4532a
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT 노트북: 축측도 1fr + 패널 360px, 한 화면 앱. 휴대폰: 축측도 62svh 위, 패널 아래 */
+:root{color-scheme:light;--bg:#f3efe4;--paper:#fbf8f1;--ink:#2b2a26;--mute:#6d685d;--line:#d9d2c2;--green:#6f8a62;--blue:#5d84a0;--earth:#9a7b5a;--acc:#b4532a}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;margin:0;overflow-x:clip}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
+header{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:14px max(2.4vw,16px,env(safe-area-inset-right,0px)) 10px max(2.4vw,16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+h1{font-size:24px;letter-spacing:-.02em;margin:0;line-height:1.1}
+header p{margin:0;color:var(--mute);font-size:14px}
+.badge{font-size:13px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:1px 10px;white-space:nowrap}
+main{display:grid;min-height:0}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1fr) 360px}}
+.stage{position:relative;min-height:62svh;overflow:hidden}
+@media(min-width:960px){.stage{min-height:0}}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.drag{cursor:grabbing}
+.ctl{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;max-width:calc(100% - 32px)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.lt{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:4px 10px 4px 8px;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:32px}
+.lt i{width:11px;height:11px;border-radius:3px}
+.lt[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+.btn{font:inherit;font-size:13px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;min-height:32px}
+.btn.pri{background:var(--ink);color:var(--paper)}
+.btn:disabled{opacity:.4;cursor:default}
+label.sl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+input[type=range]{accent-color:var(--acc);width:140px}
+.hint{position:absolute;right:16px;top:12px;font-size:13px;color:var(--mute);text-align:right;pointer-events:none}
+.place{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font-size:13px;padding:3px 8px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-140%)}
+aside{border-left:1px solid var(--line);background:var(--paper);display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{flex:1;font:inherit;font-size:14px;font-weight:500;background:transparent;border:0;border-bottom:2px solid transparent;padding:11px 6px;cursor:pointer;color:var(--mute);min-height:44px}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.pane{overflow:auto;padding:16px 18px 24px}
+.pane h2{font-size:18px;margin:0 0 6px;letter-spacing:-.01em}
+.pane h3{font-size:15px;margin:18px 0 6px}
+.pane p{margin:0 0 10px}
+.mute{color:var(--mute);font-size:14px}
+.leg{display:grid;gap:8px;font-size:14px}
+.leg div{display:flex;gap:10px;align-items:center}
+.leg svg{flex:none}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
+.st-obs{color:#3f6b3a;background:#e3ead9}
+.st-lit{color:#2f5f80;background:#e2ebf1}
+.st-pot{color:#8a5a3a;border-style:dashed;background:transparent}
+.el{display:block;width:100%;text-align:left;font:inherit;font-size:14px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px;cursor:pointer;color:var(--ink)}
+.el:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+.el.on{font-weight:700}
+.rel{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.rel button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:2px 10px;cursor:pointer;color:var(--ink)}
+.drop{border:1.5px dashed var(--earth);border-radius:12px;padding:18px;text-align:center;color:var(--mute);font-size:14px;background:var(--bg)}
+.drop.over{border-color:var(--acc);color:var(--acc)}
+form{display:grid;gap:10px;margin-top:12px}
+form label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input[type=text],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.ph{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px;background:#fff}
+.ph img{display:block;width:100%;max-height:260px;object-fit:cover;background:var(--bg)}
+.ph div{padding:10px 12px;font-size:14px}
+.ph b{display:block;font-size:15px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.thumbs button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:1;background:var(--bg)}
+.thumbs button.on{border-color:var(--acc)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.warn{font-size:13px;background:#f5e7d8;color:#7a4320;border-radius:8px;padding:8px 10px;margin:8px 0}
+details summary{cursor:pointer;font-size:14px;font-weight:700;margin-top:14px}
+code{font-size:12px;background:var(--bg);padding:1px 4px;border-radius:4px;overflow-wrap:anywhere}
+</style>
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+
+
+<div class="app">
+<header>
+  <h1>비인간 생태 관계 지도</h1>
+  <p>독산동 데이터센터와 안양천 사이, 하나의 땅을 여섯 층으로 띄워 비인간 존재와의 관계를 탐색합니다.</p>
+  <span class="badge" id="basebadge">개념 모델 · 실제 공간정보 아님</span>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="분해 축측 투영 생태 레이어 지도"></canvas>
+    <div class="hint">드래그로 회전 · 휠로 확대<br>요소를 누르면 연결 관계가 강조됩니다</div>
+    <div class="place" id="placebar" hidden>도시 환경 층에서 사진 위치를 누르세요 · Esc 취소</div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="ctl">
+      <div class="row" id="lyrs"></div>
+      <div class="row">
+        <label class="sl">층 간격 <input type="range" id="gap" min="0" max="170" value="100"></label>
+        <button class="btn" id="explode">펼치기</button><button class="btn" id="collapse">합치기</button>
+        <button class="btn" id="zin" aria-label="확대">+</button><button class="btn" id="zout" aria-label="축소">−</button><button class="btn" id="reset">시점 초기화</button>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-p="about" aria-selected="true">연구</button>
+      <button class="tab" role="tab" data-p="el" aria-selected="false">비인간 요소</button>
+      <button class="tab" role="tab" data-p="ph" aria-selected="false">현장 사진</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</main>
+</div>
+
+<script>
+{
+/* ---------- 데이터 ---------- */
+const LAYERS=[ // 아래(0)에서 위(5)로
+ {id:'water',n:'수계',c:'#5d84a0'},{id:'soil',n:'토양',c:'#9a7b5a'},{id:'urban',n:'도시 환경',c:'#7d7a72'},
+ {id:'veg',n:'식생',c:'#6f8a62'},{id:'animal',n:'동물',c:'#4f6b45'},{id:'air',n:'대기',c:'#b4532a'}];
+const LI=Object.fromEntries(LAYERS.map((l,i)=>[l.id,i]));
+const ST={obs:['관찰 기록','st-obs'],lit:['문헌·자료','st-lit'],pot:['잠재·미검증','st-pot']};
+const rx=z=>-205+14*Math.sin(z/70), rc=z=>-252+7*Math.sin(z/70), vx=z=>-150+10*Math.sin(z/90);
+const rng=(a,b,n)=>Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+let seed=11;const R=()=>(seed=seed*16807%2147483647)/2147483647;
+const riverPoly=[[-300,-200],[-300,200],...rng(200,-200,41).map(z=>[rx(z),z])];
+const reedPoly=[...rng(-200,200,41).map(z=>[rx(z),z]),...rng(200,-200,41).map(z=>[vx(z),z])];
+const restorePoly=[...rng(95,180,10).map(z=>[rx(z)+2,z]),...rng(180,95,10).map(z=>[vx(z)-4,z])];
+const CONCEPT={
+ buildings:[
+  {k:'dc',h:42,p:[[-120,-70],[-40,-70],[-40,-10],[-60,-10],[-60,50],[-120,50]]},
+  {k:'unit',h:7,p:[[-128,-52],[-120,-52],[-120,-40],[-128,-40]]},{k:'unit',h:7,p:[[-128,-30],[-120,-30],[-120,-18],[-128,-18]]},{k:'unit',h:7,p:[[-128,-8],[-120,-8],[-120,4],[-128,4]]},{k:'unit',h:7,p:[[-128,14],[-120,14],[-120,26],[-128,26]]},
+  {k:'home',h:72,p:[[60,-188],[150,-188],[150,-164],[60,-164]]},{k:'home',h:66,p:[[180,-188],[285,-188],[285,-164],[180,-164]]},
+  {k:'home',h:70,p:[[60,-130],[140,-130],[140,-106],[84,-106],[84,-70],[60,-70]]},{k:'home',h:62,p:[[180,-130],[285,-130],[285,-106],[180,-106]]},
+  {k:'home',h:58,p:[[180,-60],[285,-60],[285,-36],[180,-36]]},{k:'home',h:54,p:[[60,-30],[150,-30],[150,-6],[60,-6]]},
+  {k:'home',h:48,p:[[180,10],[285,10],[285,34],[180,34]]},{k:'home',h:44,p:[[60,40],[150,40],[150,64],[60,64]]},
+  {k:'school',h:16,p:[[50,125],[150,125],[150,150],[95,150],[95,188],[50,188]]},
+  {k:'care',h:12,p:[[205,140],[280,140],[280,185],[205,185]]}],
+ roads:[{w:14,p:[[25,-200],[25,200]]},{w:12,p:[[25,105],[300,105]]},{w:6,p:rng(-200,200,21).map(z=>[vx(z)+8,z])}],
+ rails:[[[-12,-200],[-12,200]],[[0,-200],[0,200]]],
+ water:[riverPoly],
+ green:[reedPoly,[[160,125],[195,125],[195,190],[160,190]]]
+};
+const trees=[];for(let z=-190;z<=195;z+=24){trees.push([13,z],[37,z])}
+const insects=Array.from({length:22},()=>{const z=-180+R()*360;return [rx(z)+6+R()*(vx(z)-rx(z)-12),z]});
+const fish=Array.from({length:14},()=>{const z=-185+R()*370;return [-292+R()*(rx(z)+292-10),z]});
+const E=[
+ {id:'river',L:'water',n:'안양천 하도',st:'obs',g:{t:'poly',p:riverPoly},src:'현장조사(01)',d:'데이터센터 서쪽을 흐르는 하천. 연구팀이 도보로 관찰했습니다.'},
+ {id:'reclaim',L:'water',n:'재이용수 유입',st:'lit',g:{t:'dot',p:[-262,-160],r:14},src:'07 안양군포의왕환경운동연합',d:'안양천 유량의 약 70%가 하수처리 재이용수이고 수온은 21~23℃입니다. 데이터센터와 무관하게 이미 있는 압력입니다.'},
+ {id:'drain',L:'water',n:'빗물·보조 용수 배수',st:'pot',g:{t:'line',p:[[-90,50],[-130,78],[-170,92],[-212,96]],w:4},src:'공개 자료 없음',d:'공랭식이라 냉각수 배출은 작지만(07) 보조 용수와 빗물이 어디로 나가는지는 공개되지 않았습니다.'},
+ {id:'imperv',L:'soil',n:'불투수면',st:'pot',g:{t:'derived'},src:'개념 모델',d:'건물과 도로 아래 빗물이 스며들지 못하는 면입니다. 실제 범위는 측정되지 않았습니다.'},
+ {id:'rsoil',L:'soil',n:'하천변 투수 토양',st:'pot',g:{t:'poly',p:reedPoly},src:'개념 모델',d:'갈대와 풀숲 아래의 투수 토양입니다. 토양 조사 자료는 없습니다.'},
+ {id:'dc',L:'urban',n:'데이터센터 (독산동 724-4)',st:'obs',g:{t:'bld',k:'dc'},src:'현장조사(01), 05 시공사',d:'공정률 약 30%의 골조 단계입니다(05). 공랭식입니다(07). 건물 모양과 위치는 개념 배치입니다.'},
+ {id:'units',L:'urban',n:'실외기',st:'pot',g:{t:'bld',k:'unit'},src:'05 시공사',d:'실외기 배치와 방향은 "추후"로 미뤄져 공개되지 않았습니다. 하천 쪽 배치는 가정입니다.'},
+ {id:'rail',L:'urban',n:'경부선 철도',st:'obs',g:{t:'rail'},src:'현장조사(01)',d:'데이터센터와 주거지 사이를 지나는 철도입니다.'},
+ {id:'homes',L:'urban',n:'주거지와 학교',st:'obs',g:{t:'bld',k:'home'},src:'현장조사(01), 03 경로당',d:'아파트 단지, 초등학교, 복지시설이 가까이 있습니다. 배치는 개념입니다.'},
+ {id:'reed',L:'veg',n:'하천변 갈대와 풀숲',st:'obs',g:{t:'poly',p:reedPoly},src:'07, 현장조사(01)',d:'과도한 예초와 도로로 노출되어 있습니다. "나에게 옷을 좀 입혀다오"(07)'},
+ {id:'restore',L:'veg',n:'생태복원지 (개개비 유도지)',st:'lit',g:{t:'hatch',p:restorePoly},src:'08 공원녹지과',d:'공원녹지과 생태복원사업 구역입니다. 데이터센터 검토와 연계되지 않았습니다(08).'},
+ {id:'trees',L:'veg',n:'가로수',st:'pot',g:{t:'trees',p:trees},src:'개념 모델',d:'도로변 가로수입니다. 실제 수종과 위치는 조사 전입니다.'},
+ {id:'otter',L:'animal',n:'수달',st:'obs',g:{t:'line',p:rng(-150,60,15).map(z=>[rc(z),z]),w:16},src:'07 환경운동연합, 11 한국수달연구센터',d:'3년 추적으로 안양천 방문을 영상으로 확인했습니다(07). 개체 수 자료는 없습니다(11). 수컷은 물줄기를 따라 약 10km를 오갑니다(11). 위치는 구간 단위로만 표시합니다.'},
+ {id:'warbler',L:'animal',n:'개개비',st:'lit',g:{t:'dot',p:[-178,140],r:16},src:'08 공원녹지과',d:'복원사업 목표종입니다. 현장조사 없이 문헌으로 선정되었고 현재 서식 현황은 모릅니다(08).'},
+ {id:'insects',L:'animal',n:'곤충 (메뚜기 등)',st:'obs',g:{t:'dots',p:insects,r:3.5},src:'07 환경운동연합',d:'곤충 개체수가 급감했습니다. 메뚜기는 법으로 지킬 수단이 없습니다(07). 점 위치는 개념입니다.'},
+ {id:'fish',L:'animal',n:'물고기',st:'obs',g:{t:'dots',p:fish,r:3.5},src:'07 환경운동연합',d:'약 30종에서 6~7종으로 단순화되었습니다(07). 점 위치는 개념입니다.'},
+ {id:'sound',L:'air',n:'실외기 저주파 소음',st:'pot',g:{t:'poly',p:[[-128,-14],[-250,-130],[-292,-14],[-250,102]]},src:'05, 11',d:'방향과 수준을 모릅니다. 수달은 처음엔 피하다 익숙해지면 다시 오지만 소음과 빛이 없는 편이 낫습니다(11).'},
+ {id:'railnoise',L:'air',n:'철도 소음',st:'obs',g:{t:'poly',p:[[-32,-200],[20,-200],[20,200],[-32,200]]},src:'02 부동산, 03 경로당',d:'철도 소음이 더 크다는 진술(02)과 냉각 소음이 여기에 누적될 것이라는 우려(03)가 있습니다.'},
+ {id:'heat',L:'air',n:'폐열',st:'pot',g:{t:'ell',p:[-168,-14],a:58,b:40},src:'AcciMap P6',d:'하천변으로 향하는 폐열이 미기후와 생물에 주는 영향은 검토되지 않았습니다.'},
+ {id:'light',L:'air',n:'야간 조명',st:'pot',g:{t:'glow',p:[[-80,-10,48],[-142,-120,30],[-142,70,30]]},src:'AcciMap P7, 11',d:'건물과 산책로 조명이 복원지와 수달 이동에 주는 영향 자료가 없습니다.'}
+];
+const REL=[['otter','river'],['otter','reed'],['otter','sound'],['otter','light'],['otter','reclaim'],['otter','drain'],['otter','fish'],
+ ['warbler','restore'],['warbler','reed'],['warbler','sound'],['warbler','light'],['insects','reed'],['insects','light'],['insects','heat'],
+ ['fish','river'],['fish','reclaim'],['fish','drain'],['units','sound'],['units','heat'],['dc','units'],['dc','drain'],['dc','light'],
+ ['rail','railnoise'],['railnoise','sound'],['homes','railnoise'],['homes','sound'],['reed','rsoil'],['imperv','drain'],['dc','imperv'],['heat','reed']];
+const EM=Object.fromEntries(E.map(e=>[e.id,e]));E.forEach(e=>e.rel=[]);
+REL.forEach(([a,b])=>{EM[a].rel.push(b);EM[b].rel.push(a)});
+
+/* ---------- 상태 ---------- */
+const S={yaw:-0.62,pitch:0.6,zoom:1,gap:100,vis:LAYERS.map(()=>true),sel:null,selPhoto:null,hover:null,base:CONCEPT,baseName:null,placing:false,draft:null,photos:[],pane:'about'};
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stage=document.getElementById('stage');
+let W=0,H=0,dpr=1,need=true;
+const ro=new ResizeObserver(()=>{const r=stage.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;need=true});ro.observe(stage);
+
+/* ---------- 투영 ---------- */
+let sc=1,cx=0,cy=0;
+function P(x,y,z){const c=Math.cos(S.yaw),s=Math.sin(S.yaw),x1=x*c-z*s,z1=x*s+z*c,cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);return [cx+sc*x1,cy+sc*(z1*sp-y*cp),z1*cp+y*sp]}
+function unP(X,Y,y){const x1=(X-cx)/sc,cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),z1=((Y-cy)/sc+y*cp)/sp,c=Math.cos(S.yaw),s=Math.sin(S.yaw);return [x1*c+z1*s,-x1*s+z1*c]}
+function fit(){
+ sc=1;cx=0;cy=0;let a=1e9,b=-1e9,c=1e9,d=-1e9;
+ for(const y of [0,5*S.gap+70])for(const [x,z] of [[-300,-200],[300,-200],[300,200],[-300,200]]){const p=P(x,y,z);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}
+ const k=Math.min((W-120)/(b-a),(H-140)/(d-c))*S.zoom;sc=k;cx=W/2+30-k*(a+b)/2;cy=(H-100)/2+14-k*(c+d)/2;
+}
+const LY=i=>i*S.gap;
+const hk=()=>Math.max(.3,Math.min(1,S.gap/110));
+
+/* ---------- 그리기 도구 ---------- */
+function path(pts,y,close=true){ctx.beginPath();pts.forEach(([x,z],i)=>{const p=P(x,y,z);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])});if(close)ctx.closePath()}
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+function styled(st,col,dim,fn){
+ const a=dim?.25:1;ctx.globalAlpha=a;ctx.setLineDash(st==='pot'?[6,5]:[]);ctx.strokeStyle=col;ctx.lineWidth=st==='lit'?2:1.6;
+ ctx.fillStyle=hexA(col,st==='obs'?.5:st==='lit'?.2:.08);fn();ctx.setLineDash([]);ctx.globalAlpha=1;
+}
+const picks=[];
+function inPoly(x,y,poly){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function segD(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy)}
+function proj(pts,y){return pts.map(([x,z])=>P(x,y,z))}
+function anchor(e){const g=e.g,y=LY(LI[e.L]);let p;
+ if(g.t==='dot'||g.t==='ell')p=g.p;else if(g.t==='glow')p=g.p[0];else if(g.t==='bld'){const b=S.base.buildings.find(b=>b.k===g.k);p=b?cen(b.p):[0,0]}
+ else if(g.t==='rail')p=[-6,0];else if(g.t==='derived')p=[60,-60];else if(g.t==='line')p=g.p[Math.floor(g.p.length/2)];else p=cen(g.p);return P(p[0],y,p[1])}
+function cen(p){let x=0,z=0;p.forEach(q=>{x+=q[0];z+=q[1]});return [x/p.length,z/p.length]}
+function related(id){if(!S.sel)return true;return id===S.sel||EM[S.sel].rel.includes(id)}
+
+function drawBuilding(b,y,col,dim,st){
+ const h=b.h*hk(),pts=b.p,n=pts.length;const walls=[];
+ for(let i=0;i<n;i++){const a=pts[i],c=pts[(i+1)%n];const pa=P(a[0],y,a[1]),pc=P(c[0],y,c[1]),pa2=P(a[0],y+h,a[1]),pc2=P(c[0],y+h,c[1]);walls.push({q:[pa,pc,pc2,pa2],d:(pa[2]+pc[2])/2})}
+ walls.sort((u,v)=>u.d-v.d);ctx.globalAlpha=dim?.25:1;ctx.setLineDash(st==='pot'?[5,4]:[]);
+ walls.forEach((w,i)=>{ctx.beginPath();w.q.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=shade(col,.82+.12*(i/walls.length));ctx.fill();ctx.strokeStyle='rgba(43,42,38,.55)';ctx.lineWidth=.8;ctx.stroke()});
+ path(pts,y+h);ctx.fillStyle=shade(col,1.06);ctx.fill();ctx.strokeStyle='rgba(43,42,38,.7)';ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ return proj(pts,y+h);
+}
+function shade(h,k){const n=parseInt(h.slice(1),16);const f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
+const BCOL={dc:'#8f939a',unit:'#4a4844',home:'#d6cbb6',school:'#d9c7a4',care:'#d9c7a4',bld:'#d3cbbb'};
+
+/* ---------- 렌더 ---------- */
+function draw(){
+ if(!W)return;fit();picks.length=0;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ const B=S.base,collapsed=S.gap<18;
+ LAYERS.forEach((L,i)=>{
+  if(!S.vis[i])return;const y=LY(i);
+  // 판
+  const corners=[[-300,-200],[300,-200],[300,200],[-300,200]];
+  if(!collapsed||i===0){path(corners,y);ctx.fillStyle=hexA(i===0?'#fbf8f1':'#fbf8f1',i===0?.95:.55);ctx.fill()}
+  path(corners,y);ctx.strokeStyle=hexA(L.c,.75);ctx.lineWidth=1.2;ctx.stroke();
+  if(!collapsed){const t=P(-300,y,200),u=P(300,y,200),t2=P(-300,y-4,200),u2=P(300,y-4,200);ctx.beginPath();ctx.moveTo(t[0],t[1]);ctx.lineTo(u[0],u[1]);ctx.lineTo(u2[0],u2[1]);ctx.lineTo(t2[0],t2[1]);ctx.closePath();ctx.fillStyle=hexA(L.c,.35);ctx.fill()}
+  // 층별 바탕
+  if(L.id==='water'){B.water.forEach(p=>{path(p,y);ctx.fillStyle=hexA('#5d84a0',.38);ctx.fill()});
+   if(B===CONCEPT){ctx.strokeStyle=hexA('#5d84a0',.55);ctx.lineWidth=1;for(let k=0;k<4;k++){path(rng(-200,200,30).map(z=>[-290+k*20+5*Math.sin(z/50+k),z]),y,false);ctx.stroke()}}}
+  if(L.id==='soil'){ctx.fillStyle='rgba(154,123,90,.12)';path(corners,y);ctx.fill();
+   const imp=[...B.buildings.map(b=>b.p)];const e=EM.imperv,dim=!related('imperv');
+   styled('pot','#7a6048',dim,()=>{imp.forEach(p=>{path(p,y);ctx.fill();ctx.stroke()});B.roads.forEach(r=>{ctx.lineWidth=r.w*sc;ctx.lineCap='round';path(r.p,y,false);ctx.strokeStyle=hexA('#7a6048',dim?.08:.25);ctx.stroke()})});
+   picks.push({id:'imperv',poly:imp.map(p=>proj(p,y))});
+   if(B===CONCEPT){ctx.fillStyle=hexA('#9a7b5a',.55);seed=5;for(let k=0;k<260;k++){const z=-195+R()*390,x=rx(z)+R()*(vx(z)-rx(z));const p=P(x,y,z);ctx.fillRect(p[0],p[1],1.6,1.6)}}}
+  if(L.id==='urban'){
+   B.roads.forEach(r=>{ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(1,r.w*sc);ctx.strokeStyle='#e4ddcd';path(r.p,y,false);ctx.stroke();ctx.lineWidth=.7;ctx.strokeStyle='rgba(43,42,38,.35)';ctx.stroke()});
+   const dimR=!related('rail');ctx.globalAlpha=dimR?.25:1;B.rails.forEach(r=>{ctx.lineWidth=1.6;ctx.strokeStyle='#5b5750';path(r,y,false);ctx.stroke()});
+   if(B===CONCEPT){for(let z=-196;z<200;z+=7){const a=P(-16,y,z),b=P(4,y,z);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineWidth=.8;ctx.stroke()}}
+   ctx.globalAlpha=1;picks.push({id:'rail',lines:B.rails.map(r=>proj(r,y)),tol:8});
+   [...B.buildings].map(b=>({b,d:P(...[cen(b.p)[0],y,cen(b.p)[1]])[2]})).sort((u,v)=>u.d-v.d).forEach(({b})=>{
+    const id=b.k==='dc'?'dc':b.k==='unit'?'units':(b.k==='home'||b.k==='school'||b.k==='care')?'homes':null;
+    const st=id?EM[id].st:'obs';const roof=drawBuilding(b,y,BCOL[b.k]||BCOL.bld,id?!related(id):!!S.sel,st);if(id)picks.push({id,poly:[roof,proj(b.p,y)]});
+   });
+  }
+  if(L.id==='veg'&&B!==CONCEPT){B.green.forEach(p=>{path(p,y);ctx.fillStyle=hexA('#6f8a62',.3);ctx.fill()})}
+  // 요소
+  E.filter(e=>e.L===L.id&&e.g.t!=='bld'&&e.g.t!=='rail'&&e.g.t!=='derived').forEach(e=>drawEl(e,y,L.c));
+  // 사진 핀
+  if(L.id==='urban')S.photos.forEach(ph=>{const a=P(ph.x,y,ph.z),b=P(ph.x,y+34*hk()+10,ph.z);const on=S.selPhoto===ph.key;ctx.strokeStyle=on?'#b4532a':'#2b2a26';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.beginPath();ctx.arc(b[0],b[1],on?8:6,0,7);ctx.fillStyle=on?'#b4532a':'#2b2a26';ctx.fill();ctx.strokeStyle='#fbf8f1';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.ellipse(a[0],a[1],4,2,0,0,7);ctx.fillStyle='#2b2a26';ctx.fill();picks.push({photo:ph.key,circ:[b[0],b[1],11]})});
+  // 층 이름
+  let lx=1e9,lp=null;for(const c of corners){const p=P(c[0],y,c[1]);if(p[0]<lx){lx=p[0];lp=p}}
+  if(!collapsed||i===0){ctx.font='700 14px "IBM Plex Sans KR",sans-serif';ctx.fillStyle=L.c;ctx.textAlign='right';ctx.fillText(L.n,lp[0]-10,lp[1]+5);ctx.font='12px "IBM Plex Sans KR",sans-serif';ctx.fillStyle='#6d685d';ctx.fillText(String(6-i).padStart(2,'0'),lp[0]-10,lp[1]+21)}
+ });
+ // 연결선
+ if(S.sel){const a=anchor(EM[S.sel]);EM[S.sel].rel.forEach(r=>{const e=EM[r];if(!S.vis[LI[e.L]])return;const b=anchor(e);ctx.strokeStyle='#b4532a';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);dotLabel(b,e.n,false)});dotLabel(a,EM[S.sel].n,true)}
+ else{['otter','warbler','dc'].forEach(id=>{const e=EM[id];if(S.vis[LI[e.L]])dotLabel(anchor(e),e.n,false)})}
+ if(S.selPhoto){const ph=S.photos.find(p=>p.key===S.selPhoto);if(ph&&ph.el&&EM[ph.el]){const a=P(ph.x,LY(LI.urban)+34*hk()+10,ph.z),b=anchor(EM[ph.el]);ctx.strokeStyle='#b4532a';ctx.lineWidth=1.6;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);dotLabel(b,EM[ph.el].n,false)}}
+}
+function dotLabel(p,t,strong){ctx.beginPath();ctx.arc(p[0],p[1],strong?5:3.5,0,7);ctx.fillStyle='#b4532a';ctx.fill();ctx.font=(strong?'700 14px':'500 13px')+' "IBM Plex Sans KR",sans-serif';ctx.textAlign='left';ctx.lineWidth=4;ctx.strokeStyle='#fbf8f1';ctx.lineJoin='round';ctx.strokeText(t,p[0]+8,p[1]-6);ctx.fillStyle=strong?'#b4532a':'#2b2a26';ctx.fillText(t,p[0]+8,p[1]-6)}
+function drawEl(e,y,col){
+ const g=e.g,dim=!related(e.id),st=e.st;col=e.L==='air'?({sound:'#b4532a',railnoise:'#7a5c8a',heat:'#a8432f',light:'#c9a227'}[e.id]):e.L==='animal'?'#3f6b3a':e.L==='water'?'#3f6f91':col;
+ if(g.t==='poly'){styled(st,col,dim,()=>{path(g.p,y);ctx.fill();ctx.stroke()});picks.push({id:e.id,poly:[proj(g.p,y)]})}
+ if(g.t==='hatch'){styled(st,col,dim,()=>{path(g.p,y);ctx.fill();ctx.stroke();ctx.save();path(g.p,y);ctx.clip();ctx.lineWidth=1;const c=P(...[cen(g.p)[0],y,cen(g.p)[1]]);for(let k=-80;k<80;k+=6){ctx.beginPath();ctx.moveTo(c[0]+k-60,c[1]-60);ctx.lineTo(c[0]+k+60,c[1]+60);ctx.stroke()}ctx.restore()});picks.push({id:e.id,poly:[proj(g.p,y)]})}
+ if(g.t==='line'){ctx.globalAlpha=dim?.25:1;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(st==='pot'?[2,7]:[]);ctx.lineWidth=Math.max(2,g.w*sc);ctx.strokeStyle=hexA(col,st==='obs'?.55:.8);path(g.p,y,false);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;picks.push({id:e.id,lines:[proj(g.p,y)],tol:Math.max(6,g.w*sc/2)})}
+ if(g.t==='dot'){const p=P(g.p[0],y,g.p[1]);styled(st,col,dim,()=>{ctx.beginPath();ctx.ellipse(p[0],p[1],g.r*sc*1.2,g.r*sc*Math.sin(S.pitch)*1.2,0,0,7);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(p[0],p[1],3,0,7);ctx.fillStyle=col;ctx.fill()});picks.push({id:e.id,circ:[p[0],p[1],Math.max(10,g.r*sc*1.2)]})}
+ if(g.t==='dots'){ctx.globalAlpha=dim?.25:1;ctx.fillStyle=col;const pp=g.p.map(([x,z])=>P(x,y,z));pp.forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],Math.max(1.6,g.r*sc),0,7);ctx.fill()});ctx.globalAlpha=1;pp.forEach(p=>picks.push({id:e.id,circ:[p[0],p[1],7]}))}
+ if(g.t==='trees'){ctx.globalAlpha=dim?.25:1;g.p.forEach(([x,z])=>{const a=P(x,y,z),b=P(x,y+10*hk(),z);ctx.strokeStyle='#6d685d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.beginPath();ctx.arc(b[0],b[1],Math.max(2,5*sc),0,7);ctx.fillStyle=hexA('#6f8a62',.35);ctx.fill();ctx.setLineDash([2,2]);ctx.strokeStyle='#6f8a62';ctx.stroke();ctx.setLineDash([]);picks.push({id:e.id,circ:[b[0],b[1],7]})});ctx.globalAlpha=1}
+ if(g.t==='ell'){const p=g.p;const pts=rng(0,6.283,32).map(t=>[p[0]+g.a*Math.cos(t),p[1]+g.b*Math.sin(t)]);styled(st,col,dim,()=>{path(pts,y);ctx.fill();ctx.stroke()});picks.push({id:e.id,poly:[proj(pts,y)]})}
+ if(g.t==='glow'){ctx.globalAlpha=dim?.25:1;g.p.forEach(([x,z,r])=>{const p=P(x,y,z),rr=r*sc;const gr=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],rr);gr.addColorStop(0,hexA('#c9a227',.45));gr.addColorStop(1,hexA('#c9a227',0));ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(p[0],p[1],rr,rr*Math.sin(S.pitch),0,0,7);ctx.fill();ctx.setLineDash([4,4]);ctx.strokeStyle=hexA('#a8861a',.8);ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);picks.push({id:e.id,circ:[p[0],p[1],Math.max(10,rr*.7)]})});ctx.globalAlpha=1}
+}
+function loop(){if(need){need=false;draw()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const redraw=()=>need=true;
+
+/* ---------- 고르기 ---------- */
+function pick(X,Y){
+ for(let i=picks.length-1;i>=0;i--){const k=picks[i];
+  if(k.circ&&Math.hypot(X-k.circ[0],Y-k.circ[1])<k.circ[2])return k;
+  if(k.lines&&k.lines.some(l=>l.some((p,j)=>j&&segD(X,Y,l[j-1],p)<k.tol)))return k;
+  if(k.poly&&k.poly.some(p=>inPoly(X,Y,p)))return k;}
+ return null}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,yaw:S.yaw,pitch:S.pitch,moved:false}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
+ if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4){drag.moved=true;cv.classList.add('drag')}
+  if(drag.moved){S.yaw=drag.yaw+dx*.006;S.pitch=Math.max(.25,Math.min(1.5,drag.pitch+dy*.005));redraw()}return}
+ const k=pick(X,Y),tip=document.getElementById('tip');
+ if(k&&!S.placing){tip.hidden=false;tip.style.left=X+'px';tip.style.top=Y+'px';tip.textContent=k.photo?(S.photos.find(p=>p.key===k.photo)?.place||'현장 사진'):EM[k.id].n;cv.style.cursor='pointer'}else{tip.hidden=true;cv.style.cursor=S.placing?'crosshair':''}});
+cv.addEventListener('pointerup',e=>{const r=cv.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;const was=drag&&drag.moved;drag=null;cv.classList.remove('drag');if(was)return;
+ if(S.placing){const [x,z]=unP(X,Y,LY(LI.urban));if(Math.abs(x)<=300&&Math.abs(z)<=200){S.draft={...(S.draft||{}),x:Math.round(x),z:Math.round(z)};endPlace();setPane('ph')}return}
+ const k=pick(X,Y);if(k&&k.photo){S.selPhoto=k.photo;S.sel=null;setPane('ph')}else if(k){S.sel=k.id;S.selPhoto=null;setPane('el')}else{S.sel=null;S.selPhoto=null;render()}redraw()});
+cv.addEventListener('wheel',e=>{e.preventDefault();S.zoom=Math.max(.5,Math.min(3,S.zoom*(e.deltaY<0?1.1:.9)));redraw()},{passive:false});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&S.placing){endPlace()}});
+
+/* ---------- 조작 ---------- */
+const lyrs=document.getElementById('lyrs');
+function drawLyrs(){lyrs.innerHTML=[...LAYERS].reverse().map(L=>{const i=LI[L.id];return `<button class="lt" data-i="${i}" aria-pressed="${S.vis[i]}"><i style="background:${L.c}"></i>${L.n}</button>`}).join('')}
+lyrs.addEventListener('click',e=>{const b=e.target.closest('.lt');if(!b)return;const i=+b.dataset.i;S.vis[i]=!S.vis[i];drawLyrs();redraw()});drawLyrs();
+const gap=document.getElementById('gap');
+gap.addEventListener('input',()=>{S.gap=+gap.value;redraw()});
+function tween(to){const from=S.gap,t0=performance.now(),dur=matchMedia('(prefers-reduced-motion: reduce)').matches?1:520;
+ const step=t=>{const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-(-2*k+2)**2/2;S.gap=from+(to-from)*e;gap.value=S.gap;redraw();if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+document.getElementById('explode').onclick=()=>tween(150);
+document.getElementById('collapse').onclick=()=>tween(0);
+document.getElementById('zin').onclick=()=>{S.zoom=Math.min(3,S.zoom*1.2);redraw()};
+document.getElementById('zout').onclick=()=>{S.zoom=Math.max(.5,S.zoom/1.2);redraw()};
+document.getElementById('reset').onclick=()=>{S.yaw=-.62;S.pitch=.6;S.zoom=1;tween(100)};
+
+/* ---------- 패널 ---------- */
+const pane=document.getElementById('pane');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stTag=st=>`<span class="st ${ST[st][1]}">${ST[st][0]}</span>`;
+function setPane(p){S.pane=p;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));render()}
+document.querySelector('.tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setPane(t.dataset.p)});
+const legSvg=st=>`<svg width="34" height="18"><rect x="2" y="3" width="30" height="12" rx="3" fill="${st==='obs'?'rgba(79,107,69,.5)':st==='lit'?'rgba(79,107,69,.18)':'rgba(79,107,69,.05)'}" stroke="#4f6b45" stroke-width="${st==='lit'?2:1.4}" ${st==='pot'?'stroke-dasharray="4 3"':''}/></svg>`;
+let caps={assets:null,db:null,user:null,editor:false};
+function render(){
+ if(S.pane==='about'){pane.innerHTML=`
+  <h2>말하지 못하는 존재를 지도 위에</h2>
+  <p>독산동 데이터센터 인허가 검토는 주민 민원 목록에서 출발해 안양천과 그곳의 생물을 다루지 않았습니다. 이 지도는 같은 땅을 대기, 동물, 식생, 도시 환경, 토양, 수계 여섯 층으로 나눠 무엇이 확인되었고 무엇을 모르는지 보여줍니다.</p>
+  <p class="mute">팀 개입안 3 안양천 대변인석의 의견서 자료, 개입안 4 생태 베이스라인 시민 모니터링의 기록 지도로 쓰는 것을 전제로 합니다.</p>
+  <h3>근거 수준</h3>
+  <div class="leg"><div>${legSvg('obs')}<span><b>관찰 기록</b> 현장조사나 인터뷰이가 직접 관찰한 것</span></div><div>${legSvg('lit')}<span><b>문헌·자료</b> 행정 자료, 문헌, 전문가 답변으로 확인한 것</span></div><div>${legSvg('pot')}<span><b>잠재·미검증</b> 영향이 있을 수 있으나 자료가 없는 것</span></div></div>
+  <h3>공간 데이터</h3>
+  ${S.base===CONCEPT?`<p class="warn">지금 보이는 건물, 도로, 하천 모양은 <b>개념 모델</b>입니다. 실제 독산동 공간정보가 아닙니다. 저장소에 data/base.geojson을 올리면 실제 바탕으로 바뀝니다.</p>`:`<p class="warn">공간 바탕: <b>${esc(S.baseName)}</b> (가져온 GeoJSON). 비인간 요소와 압력의 위치는 여전히 개념 배치입니다.</p>`}
+  <details><summary>실제 OSM 데이터로 바꾸는 방법</summary>
+  <p class="mute" style="margin-top:8px">1. overpass-turbo.eu에서 독산동 724-4 주변을 화면에 맞춥니다.<br>2. 아래 질의를 붙여넣고 실행합니다.<br><code>[out:json];(way["building"]({{bbox}});way["highway"]({{bbox}});way["railway"]({{bbox}});way["waterway"]({{bbox}});way["natural"]({{bbox}});way["landuse"]({{bbox}});way["leisure"]({{bbox}}););out geom;</code><br>3. 내보내기 → GeoJSON으로 저장합니다.<br>4. 저장소에 data/base.geojson으로 올리면 모두의 화면에서 바탕이 바뀝니다. 아래에서 고르면 먼저 미리 볼 수 있습니다.</p>
+  <label class="btn" style="display:inline-block;margin-top:4px">GeoJSON 파일 고르기<input type="file" id="gj" accept=".geojson,.json,application/geo+json,application/json" hidden></label>
+  <p class="mute" style="margin-top:6px">고른 파일은 내 브라우저에서만 미리 보입니다. 모두에게 보이게 하려면 저장소에 <code>data/base.geojson</code> 이름으로 올리세요.</p>
+  ${S.base!==CONCEPT?'<button class="btn" id="tocon">개념 모델로 되돌리기</button>':''}
+  </details>
+  <h3>출처</h3><p class="mute">팀 분석 보드 인터뷰 01~11. 코드와 데이터는 GitHub 저장소에서 함께 고칩니다. 괄호 안 숫자는 인터뷰 번호입니다. 수달 흔적은 보호를 위해 구간 단위로만 표시합니다.</p>`;
+  const gj=document.getElementById('gj');if(gj)gj.onchange=()=>gj.files[0]&&importGeo(gj.files[0]);
+  const tc=document.getElementById('tocon');if(tc)tc.onclick=async()=>{S.base=CONCEPT;S.baseName=null;badge();if(caps.editor&&caps.db){try{await caps.db.doc('config/base').delete()}catch(e){}}render();redraw()};
+ }
+ if(S.pane==='el'){
+  const e=S.sel&&EM[S.sel];
+  let h=e?`<h2>${esc(e.n)}</h2><p>${stTag(e.st)}<span class="mute">${esc(LAYERS[LI[e.L]].n)} 층</span></p><p>${esc(e.d)}</p><p class="mute">출처: ${esc(e.src)}</p><h3>연결된 요소</h3><div class="rel">${e.rel.map(r=>`<button data-e="${r}">${esc(EM[r].n)}</button>`).join('')}</div>${relPhotos(e.id)}`:`<h2>비인간 요소</h2><p class="mute">지도나 목록에서 요소를 고르면 관련된 층의 요소가 주황 점선으로 이어집니다.</p>`;
+  h+=[...LAYERS].reverse().map(L=>`<h3>${L.n}</h3>`+E.filter(x=>x.L===L.id).map(x=>`<button class="el${S.sel===x.id?' on':''}" data-e="${x.id}">${stTag(x.st)}${esc(x.n)}</button>`).join('')).join('');
+  pane.innerHTML=h;pane.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.e;S.selPhoto=null;const L=LI[EM[S.sel].L];if(!S.vis[L]){S.vis[L]=true;drawLyrs()}render();redraw();pane.scrollTop=0});
+  pane.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{S.selPhoto=b.dataset.ph;setPane('ph');redraw()});
+ }
+ if(S.pane==='ph')renderPhotos();
+}
+function relPhotos(id){const ps=S.photos.filter(p=>p.el===id);if(!ps.length)return '';return `<h3>관련 현장 사진</h3><div class="thumbs">${ps.map(p=>`<button data-ph="${esc(p.key)}"><img src="${esc(p.src)}" alt="${esc(p.place)}"></button>`).join('')}</div>`}
+function renderPhotos(){
+ const sel=S.photos.find(p=>p.key===S.selPhoto);let h='';
+ if(sel){h+=`<div class="ph"><img src="${esc(sel.src)}" alt="${esc(sel.place)}"><div><b>${esc(sel.place||'장소명 없음')}</b>${sel.el&&EM[sel.el]?`<p style="margin:4px 0">${stTag(EM[sel.el].st)}${esc(EM[sel.el].n)}</p>`:''}<p style="margin:4px 0">${esc(sel.note||'')}</p>${sel.local?'<p class="mute">내 브라우저에서만 보이는 미리보기입니다.</p>':''}${caps.editor&&!sel.local?`<button class="btn" id="delph">사진 삭제</button>`:''}</div></div>`}
+ h+=`<h2>현장 사진</h2><p class="mute">실제 독산동에서 찍은 사진을 지도 위치와 비인간 요소에 연결합니다. 핀을 누르면 여기에 사진이 열립니다.</p>`;
+ if(S.photos.length)h+=`<div class="thumbs" style="margin-bottom:10px">${S.photos.map(p=>`<button data-ph="${esc(p.key)}" class="${p.key===S.selPhoto?'on':''}"><img src="${esc(p.src)}" alt="${esc(p.place)}"></button>`).join('')}</div>`;
+ const canUp=false;
+ h+=`<p class="warn">여기서 올린 사진은 내 브라우저에서만 미리 보입니다. 모두에게 보이게 하려면 저장 후 나오는 안내대로 사진 파일과 photos.json 한 줄을 저장소 photos 폴더에 올리세요.</p>`;
+ if(S.snippet)h+=`<h3>photos.json에 추가할 내용</h3><p class="mute">1. 사진 파일을 <code>photos/${esc(S.snippet.file)}</code> 이름으로 올립니다.<br>2. <code>photos/photos.json</code> 배열에 아래 내용을 추가합니다.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:var(--bg);padding:8px;border-radius:8px">${esc(JSON.stringify(S.snippet,null,2))}</pre><button type="button" class="btn" id="cpy">복사</button>`;
+ const d=S.draft||{};
+ h+=`<form id="pf"><div class="drop" id="drop">${d.file?`선택한 사진: ${esc(d.file.name)}`:'사진을 여기로 끌어오거나 눌러서 고르세요'}<input type="file" id="pfile" accept="image/*" hidden></div>
+ <label>장소명<input type="text" id="pplace" value="${esc(d.place||'')}" placeholder="예: 안양천 교량 아래 산책로"></label>
+ <label>관찰 내용<textarea id="pnote" placeholder="무엇을 보았는지 적어주세요">${esc(d.note||'')}</textarea></label>
+ <label>관련 비인간 요소<select id="pel"><option value="">선택 안 함</option>${E.map(e=>`<option value="${e.id}" ${d.el===e.id?'selected':''}>${esc(LAYERS[LI[e.L]].n)} · ${esc(e.n)}</option>`).join('')}</select></label>
+ <div class="row"><button type="button" class="btn" id="pick">지도에서 위치 고르기</button><span class="mute">${d.x!=null?`위치 지정됨 (${d.x}, ${d.z})`:'위치를 고르지 않으면 요소 위치에 놓입니다'}</span></div>
+ <button class="btn pri" id="psave" ${d.file?'':'disabled'}>${canUp?'사진 저장':'이 화면에 놓기'}</button><p class="mute" id="pmsg"></p></form>`;
+ pane.innerHTML=h;
+ pane.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{S.selPhoto=b.dataset.ph;S.sel=null;renderPhotos();redraw()});
+ const drop=document.getElementById('drop'),pf=document.getElementById('pfile');
+ const keep=()=>{S.draft={...(S.draft||{}),place:document.getElementById('pplace').value,note:document.getElementById('pnote').value,el:document.getElementById('pel').value}};
+ drop.onclick=()=>pf.click();
+ pf.onchange=()=>{if(pf.files[0]){keep();S.draft.file=pf.files[0];renderPhotos()}};
+ drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+ drop.ondrop=e=>{e.preventDefault();const f=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));if(f){keep();S.draft.file=f;renderPhotos()}};
+ document.getElementById('pick').onclick=()=>{keep();S.placing=true;document.getElementById('placebar').hidden=false;if(!S.vis[LI.urban]){S.vis[LI.urban]=true;drawLyrs();redraw()}};
+ document.getElementById('pf').onsubmit=e=>{e.preventDefault();keep();savePhoto()};
+ const cp=document.getElementById('cpy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S.snippet,null,2));cp.textContent='복사됨'}catch(e){cp.textContent='직접 선택해 복사하세요'}};
+ const del=document.getElementById('delph');if(del)del.onclick=()=>{if(del.dataset.c){deletePhoto(sel)}else{del.dataset.c=1;del.textContent='한 번 더 누르면 삭제됩니다'}};
+}
+function endPlace(){S.placing=false;document.getElementById('placebar').hidden=true;cv.style.cursor=''}
+async function savePhoto(){
+ const d=S.draft,msg=document.getElementById('pmsg');if(!d||!d.file)return;
+ let x=d.x,z=d.z;if(x==null){const e=d.el&&EM[d.el];const p=e?(e.g.t==='dot'||e.g.t==='ell'?e.g.p:e.g.t==='line'?e.g.p[Math.floor(e.g.p.length/2)]:e.g.t==='glow'?e.g.p[0]:e.g.p?cen(e.g.p):[-80,-10]):[-80,-10];x=Math.round(p[0]);z=Math.round(p[1])}
+ if(caps.assets&&caps.db){msg.textContent='올리는 중…';
+  try{const up=await caps.assets.upload(d.file);const uid=caps.user?await caps.user.id().catch(()=>null):null;
+   await caps.db.collection('photos').add({assetId:up.id,place:d.place||'',note:d.note||'',el:d.el||'',x,z,at:Date.now(),by:uid||''});
+   S.draft=null;msg.textContent='저장했습니다.'}
+  catch(err){msg.textContent=err&&err.code==='too_large'?'사진이 너무 큽니다(20MB 이하).':'저장하지 못했습니다. 다시 시도해 주세요.'}
+ }else{const fname=d.file.name.replace(/[^A-Za-z0-9._-]/g,'_');S.snippet={file:fname,place:d.place||'',note:d.note||'',element:d.el||'',x,z};const key='local-'+Date.now();S.photos.unshift({key,src:URL.createObjectURL(d.file),place:d.place,note:d.note,el:d.el,x,z,local:true});S.selPhoto=key;S.draft=null;renderPhotos();redraw()}
+}
+async function deletePhoto(p){try{await caps.db.doc('photos/'+p.key).delete();if(p.assetId)await caps.assets.delete(p.assetId).catch(()=>{});S.selPhoto=null}catch(e){}renderPhotos()}
+
+/* ---------- GeoJSON ---------- */
+function geoToBase(gj){
+ const fs=(gj.features||[]).filter(f=>f&&f.geometry);const all=[];
+ const rings=g=>g.type==='Polygon'?[g.coordinates[0]]:g.type==='MultiPolygon'?g.coordinates.map(p=>p[0]):[];
+ const lines=g=>g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];
+ fs.forEach(f=>{rings(f.geometry).forEach(r=>r.forEach(c=>all.push(c)));lines(f.geometry).forEach(l=>l.forEach(c=>all.push(c)))});
+ if(!all.length)throw new Error('empty');
+ let a=1e9,b=-1e9,c=1e9,d=-1e9;all.forEach(([x,y])=>{a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)});
+ const lat0=(c+d)/2,kx=111320*Math.cos(lat0*Math.PI/180),ky=110540;const mw=(b-a)*kx,mh=(d-c)*ky,k=Math.min(600/mw,400/mh);
+ const T=([x,y])=>[((x-a)*kx-mw/2)*k,-((y-c)*ky-mh/2)*k];
+ const base={buildings:[],roads:[],rails:[],water:[],green:[]};
+ fs.forEach(f=>{const p=f.properties||{},t=p.tags||p;const g=f.geometry;
+  if(t.building){rings(g).forEach(r=>{const lv=parseFloat(t['building:levels']);const h=parseFloat(t.height)||(lv?lv*3:10);base.buildings.push({k:'bld',h:Math.min(110,h*k*1.4),p:r.slice(0,-1).map(T)})})}
+  else if(t.natural==='water'||t.waterway==='riverbank'||t.water){rings(g).forEach(r=>base.water.push(r.map(T)))}
+  else if(t.waterway){lines(g).forEach(l=>{const pl=l.map(T);base.water.push([...pl,...pl.slice().reverse()])})}
+  else if(t.railway){lines(g).forEach(l=>base.rails.push(l.map(T)))}
+  else if(t.highway){lines(g).forEach(l=>base.roads.push({w:/primary|secondary|trunk/.test(t.highway)?12:/tertiary|residential/.test(t.highway)?8:4,p:l.map(T)}))}
+  else if(/grass|forest|meadow|park|wood|scrub|garden|recreation/.test([t.landuse,t.leisure,t.natural].join(' '))){rings(g).forEach(r=>base.green.push(r.map(T)))}
+ });
+ return base;
+}
+async function importGeo(file){
+ try{const txt=await file.text();const gj=JSON.parse(txt);const base=geoToBase(gj);S.base=base;S.baseName=file.name;badge();
+  if(caps.editor&&caps.assets&&caps.db){const up=await caps.assets.upload(new Blob([txt],{type:'application/json'}));await caps.db.doc('config/base').set({assetId:up.id,name:file.name,at:Date.now()})}
+  render();redraw()}catch(e){alertPane('GeoJSON을 읽지 못했습니다. overpass-turbo에서 GeoJSON으로 내보낸 파일인지 확인해 주세요.')}
+}
+function alertPane(t){const p=document.createElement('p');p.className='warn';p.textContent=t;pane.prepend(p)}
+function badge(){document.getElementById('basebadge').textContent=S.base===CONCEPT?'개념 모델 · 실제 공간정보 아님':'바탕: 가져온 OSM 데이터 · 비인간 요소 위치는 개념'}
+
+/* ---------- 저장소 파일 불러오기 ---------- */
+render();
+(async()=>{
+ try{const r=await fetch('photos/photos.json',{cache:'no-store'});if(r.ok){const arr=await r.json();
+  S.photos=[...S.photos.filter(p=>p.local),...(Array.isArray(arr)?arr:[]).filter(v=>v&&v.file).map((v,k)=>({key:'repo-'+k,src:'photos/'+encodeURIComponent(String(v.file)),place:String(v.place||''),note:String(v.note||''),el:EM[v.element]?v.element:'',x:Math.max(-300,Math.min(300,+v.x||0)),z:Math.max(-200,Math.min(200,+v.z||0)),repo:true}))]}}catch(e){}
+ try{const r=await fetch('data/base.geojson',{cache:'no-store'});if(r.ok){S.base=geoToBase(await r.json());S.baseName='data/base.geojson'}}catch(e){}
+ badge();render();redraw();
+})();
+}
+</script>
+
+</body>
+</html>
