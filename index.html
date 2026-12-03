@@ -56,6 +56,7 @@ aside{border-left:1px solid var(--line);background:var(--paper);display:grid;gri
 .leg{display:grid;gap:8px;font-size:14px}
 .leg div{display:flex;gap:10px;align-items:center}
 .leg svg{flex:none}
+.leg .st{flex:none;min-width:58px;text-align:center}
 .st{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
 .st-obs{color:#3f6b3a;background:#e3ead9}
 .st-lit{color:#2f5f80;background:#e2ebf1}
@@ -159,9 +160,9 @@ code{font-size:12px;background:var(--bg);padding:1px 4px;border-radius:4px;overf
 <script>
 {
 /* ---------- 데이터 ---------- */
-const LAYERS=[ // 아래(0)에서 위(5)로
- {id:'water',n:'수계',c:'#5d84a0'},{id:'soil',n:'토양',c:'#9a7b5a'},{id:'urban',n:'도시 환경',c:'#7d7a72'},
- {id:'veg',n:'식생',c:'#6f8a62'},{id:'animal',n:'동물',c:'#4f6b45'},{id:'air',n:'대기',c:'#b4532a'}];
+const LAYERS=[ // 아래(0)에서 위(5)로. 위가 발생원, 아래가 수용체 (발생원-경로-수용체)
+ {id:'animal',n:'동물',c:'#4f6b45'},{id:'veg',n:'식생',c:'#6f8a62'},{id:'soil',n:'토양',c:'#9a7b5a'},
+ {id:'water',n:'수계',c:'#5d84a0'},{id:'air',n:'대기',c:'#b4532a'},{id:'urban',n:'도시 환경',c:'#7d7a72'}];
 const LI=Object.fromEntries(LAYERS.map((l,i)=>[l.id,i]));
 const ST={obs:['관찰 기록','st-obs'],lit:['문헌·자료','st-lit'],pot:['잠재·미검증','st-pot']};
 const rx=z=>-205+14*Math.sin(z/70), rc=z=>-252+7*Math.sin(z/70), vx=z=>-150+10*Math.sin(z/90);
@@ -267,7 +268,7 @@ function P(x,y,z){const c=Math.cos(S.yaw),s=Math.sin(S.yaw),x1=x*c-z*s,z1=x*s+z*
 function unP(X,Y,y){const x1=(X-cx)/sc,cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),z1=((Y-cy)/sc+y*cp)/sp,c=Math.cos(S.yaw),s=Math.sin(S.yaw);return [x1*c+z1*s,-x1*s+z1*c]}
 function fit(){
  sc=1;cx=0;cy=0;let a=1e9,b=-1e9,c=1e9,d=-1e9;
- for(const y of [0,5*S.gap+70])for(const [x,z] of [[-300,-200],[300,-200],[300,200],[-300,200]]){const p=P(x,y,z);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}
+ for(const y of [0,5*S.gap+95])for(const [x,z] of [[-300,-200],[300,-200],[300,200],[-300,200]]){const p=P(x,y,z);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}
  const k=Math.min((W-120)/(b-a),(H-140)/(d-c))*S.zoom;sc=k;cx=W/2+30-k*(a+b)/2;cy=(H-100)/2+14-k*(c+d)/2;
 }
 const LY=i=>i*S.gap;
@@ -410,7 +411,18 @@ function render(){
   <p>이 지도는 인터뷰로 확인된 것과 아직 모르는 것을 같은 땅 위에 나란히 놓습니다. 영향을 주장하지 않고 지식의 빈칸을 보여주는 것이 목적입니다.</p>
   <p class="mute">팀 개입안 3 안양천 대변인석의 의견서 자료와 개입안 4 생태 베이스라인 시민 모니터링의 기록 지도로 쓰는 것을 전제로 합니다.</p>
   <h3>이 지도 읽는 법</h3>
-  <p>하나의 땅을 여섯 장의 판으로 띄워 쌓은 분해 축측도입니다. 위에서부터 대기(01), 동물(02), 식생(03), 도시 환경(04), 토양(05), 수계(06) 순서이고 모든 판은 같은 범위와 좌표를 씁니다. 판을 합치면 한 장의 지도가 됩니다.</p>
+  <p>하나의 땅을 여섯 장의 판으로 띄워 쌓은 분해 축측도입니다. 위에서부터 도시 환경(01), 대기(02), 수계(03), 토양(04), 식생(05), 동물(06) 순서이고 모든 판은 같은 범위와 좌표를 씁니다. 판을 합치면 한 장의 지도가 됩니다.</p>
+  <h3>층 순서의 근거</h3>
+  <p>층은 영향이 전달되는 경로 순서로 쌓았습니다. 환경 위험 평가에서 쓰는 발생원, 경로, 수용체 구조를 빌려 위에 발생원을 두고 아래로 갈수록 영향을 받는 존재가 오게 했습니다. 팀 AcciMap과 같은 방향입니다. 위가 원인이고 아래가 결과입니다.</p>
+  <div class="leg">
+   <div><span class="st st-pot">발생원</span><span><b>01 도시 환경</b> 데이터센터와 실외기</span></div>
+   <div><span class="st st-pot">경로 1</span><span><b>02 대기</b> 공랭식이라 소음, 폐열, 빛이 먼저 공기로 나갑니다(07)</span></div>
+   <div><span class="st st-pot">경로 2</span><span><b>03 수계</b> 배수 경로는 공개되지 않았고 재이용수가 이미 수온을 높이고 있습니다(07)</span></div>
+   <div><span class="st st-pot">경로 3</span><span><b>04 토양</b> 빗물이 스미거나 흘러가는 바닥입니다. 자료는 없습니다</span></div>
+   <div><span class="st st-obs">서식처</span><span><b>05 식생</b> 하천변 풀숲과 개개비 복원지(07, 08)</span></div>
+   <div><span class="st st-obs">수용체</span><span><b>06 동물</b> 수달, 개개비, 곤충, 물고기(07, 08, 11)</span></div>
+  </div>
+  <p class="mute" style="margin-top:8px">대기를 수계보다 위에 둔 것은 독산동 데이터센터가 공랭식이라 냉각수보다 공기 경로가 먼저 닿기 때문입니다(07). 이 순서는 실제 높이가 아니라 영향 경로를 보여주기 위한 구성입니다.</p>
   <p>요소를 누르면 그 요소와 이어진 다른 층의 요소가 주황 점선으로 연결됩니다. 연결선은 인터뷰와 팀 AcciMap에서 경로로 언급된 관계입니다. <b>영향이 확인되었다는 뜻은 아닙니다.</b></p>
   <p class="mute">조작: 드래그로 회전, 휠이나 +/− 로 확대, 왼쪽 아래 버튼으로 층을 켜고 끄기, 슬라이더로 층 간격 조절, 펼치기와 합치기.</p>
   <h3>팀원과 함께 고치기</h3>
