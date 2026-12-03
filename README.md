@@ -28,7 +28,7 @@
 ]
 ```
 
-`element` 값: river, reclaim, drain, imperv, rsoil, dc, units, rail, homes, reed, restore, trees, otter, warbler, insects, fish, sound, railnoise, heat, light
+`element` 값: river, reclaim, drain, imperv, rsoil, dc, units, rail, homes, reed, restore, otter, warbler, insects, fish, sound, railnoise, heat, light
 
 `x`는 -300~300, `z`는 -200~200입니다.
 

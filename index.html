@@ -151,33 +151,51 @@ const trees=[];for(let z=-190;z<=195;z+=24){trees.push([13,z],[37,z])}
 const insects=Array.from({length:22},()=>{const z=-180+R()*360;return [rx(z)+6+R()*(vx(z)-rx(z)-12),z]});
 const fish=Array.from({length:14},()=>{const z=-185+R()*370;return [-292+R()*(rx(z)+292-10),z]});
 const E=[
- {id:'river',L:'water',n:'안양천 하도',st:'obs',g:{t:'poly',p:riverPoly},src:'현장조사(01)',d:'데이터센터 서쪽을 흐르는 하천. 연구팀이 도보로 관찰했습니다.'},
- {id:'reclaim',L:'water',n:'재이용수 유입',st:'lit',g:{t:'dot',p:[-262,-160],r:14},src:'07 안양군포의왕환경운동연합',d:'안양천 유량의 약 70%가 하수처리 재이용수이고 수온은 21~23℃입니다. 데이터센터와 무관하게 이미 있는 압력입니다.'},
- {id:'drain',L:'water',n:'빗물·보조 용수 배수',st:'pot',g:{t:'line',p:[[-90,50],[-130,78],[-170,92],[-212,96]],w:4},src:'공개 자료 없음',d:'공랭식이라 냉각수 배출은 작지만(07) 보조 용수와 빗물이 어디로 나가는지는 공개되지 않았습니다.'},
- {id:'imperv',L:'soil',n:'불투수면',st:'pot',g:{t:'derived'},src:'개념 모델',d:'건물과 도로 아래 빗물이 스며들지 못하는 면입니다. 실제 범위는 측정되지 않았습니다.'},
- {id:'rsoil',L:'soil',n:'하천변 투수 토양',st:'pot',g:{t:'poly',p:reedPoly},src:'개념 모델',d:'갈대와 풀숲 아래의 투수 토양입니다. 토양 조사 자료는 없습니다.'},
- {id:'dc',L:'urban',n:'데이터센터 (독산동 724-4)',st:'obs',g:{t:'bld',k:'dc'},src:'현장조사(01), 05 시공사',d:'공정률 약 30%의 골조 단계입니다(05). 공랭식입니다(07). 건물 모양과 위치는 개념 배치입니다.'},
- {id:'units',L:'urban',n:'실외기',st:'pot',g:{t:'bld',k:'unit'},src:'05 시공사',d:'실외기 배치와 방향은 "추후"로 미뤄져 공개되지 않았습니다. 하천 쪽 배치는 가정입니다.'},
- {id:'rail',L:'urban',n:'경부선 철도',st:'obs',g:{t:'rail'},src:'현장조사(01)',d:'데이터센터와 주거지 사이를 지나는 철도입니다.'},
- {id:'homes',L:'urban',n:'주거지와 학교',st:'obs',g:{t:'bld',k:'home'},src:'현장조사(01), 03 경로당',d:'아파트 단지, 초등학교, 복지시설이 가까이 있습니다. 배치는 개념입니다.'},
- {id:'reed',L:'veg',n:'하천변 갈대와 풀숲',st:'obs',g:{t:'poly',p:reedPoly},src:'07, 현장조사(01)',d:'과도한 예초와 도로로 노출되어 있습니다. "나에게 옷을 좀 입혀다오"(07)'},
- {id:'restore',L:'veg',n:'생태복원지 (개개비 유도지)',st:'lit',g:{t:'hatch',p:restorePoly},src:'08 공원녹지과',d:'공원녹지과 생태복원사업 구역입니다. 데이터센터 검토와 연계되지 않았습니다(08).'},
- {id:'trees',L:'veg',n:'가로수',st:'pot',g:{t:'trees',p:trees},src:'개념 모델',d:'도로변 가로수입니다. 실제 수종과 위치는 조사 전입니다.'},
- {id:'otter',L:'animal',n:'수달',st:'obs',g:{t:'line',p:rng(-150,60,15).map(z=>[rc(z),z]),w:16},src:'07 환경운동연합, 11 한국수달연구센터',d:'3년 추적으로 안양천 방문을 영상으로 확인했습니다(07). 개체 수 자료는 없습니다(11). 수컷은 물줄기를 따라 약 10km를 오갑니다(11). 위치는 구간 단위로만 표시합니다.'},
- {id:'warbler',L:'animal',n:'개개비',st:'lit',g:{t:'dot',p:[-178,140],r:16},src:'08 공원녹지과',d:'복원사업 목표종입니다. 현장조사 없이 문헌으로 선정되었고 현재 서식 현황은 모릅니다(08).'},
- {id:'insects',L:'animal',n:'곤충 (메뚜기 등)',st:'obs',g:{t:'dots',p:insects,r:3.5},src:'07 환경운동연합',d:'곤충 개체수가 급감했습니다. 메뚜기는 법으로 지킬 수단이 없습니다(07). 점 위치는 개념입니다.'},
- {id:'fish',L:'animal',n:'물고기',st:'obs',g:{t:'dots',p:fish,r:3.5},src:'07 환경운동연합',d:'약 30종에서 6~7종으로 단순화되었습니다(07). 점 위치는 개념입니다.'},
- {id:'sound',L:'air',n:'실외기 저주파 소음',st:'pot',g:{t:'poly',p:[[-128,-14],[-250,-130],[-292,-14],[-250,102]]},src:'05, 11',d:'방향과 수준을 모릅니다. 수달은 처음엔 피하다 익숙해지면 다시 오지만 소음과 빛이 없는 편이 낫습니다(11).'},
- {id:'railnoise',L:'air',n:'철도 소음',st:'obs',g:{t:'poly',p:[[-32,-200],[20,-200],[20,200],[-32,200]]},src:'02 부동산, 03 경로당',d:'철도 소음이 더 크다는 진술(02)과 냉각 소음이 여기에 누적될 것이라는 우려(03)가 있습니다.'},
- {id:'heat',L:'air',n:'폐열',st:'pot',g:{t:'ell',p:[-168,-14],a:58,b:40},src:'AcciMap P6',d:'하천변으로 향하는 폐열이 미기후와 생물에 주는 영향은 검토되지 않았습니다.'},
- {id:'light',L:'air',n:'야간 조명',st:'pot',g:{t:'glow',p:[[-80,-10,48],[-142,-120,30],[-142,70,30]]},src:'AcciMap P7, 11',d:'건물과 산책로 조명이 복원지와 수달 이동에 주는 영향 자료가 없습니다.'}
+ {id:'river',L:'water',n:'안양천 하도',st:'obs',g:{t:'poly',p:riverPoly},src:'01 현장조사',d:'연구팀이 도보로 관찰한 하천입니다(01). 데이터센터 가까이를 흐르지만 이 지도의 방향과 거리는 실측이 아닙니다.'},
+ {id:'reclaim',L:'water',n:'재이용수 유입',st:'lit',g:{t:'dot',p:[-262,-160],r:14},src:'07 안양군포의왕환경운동연합',d:'안양천 유량의 약 70%가 하수처리 재이용수이고 수온은 21~23℃라고 답했습니다(07). 데이터센터와 무관하게 이미 있는 압력입니다. 표시 위치는 개념입니다.'},
+ {id:'drain',L:'water',n:'빗물·보조 용수 배수',st:'pot',g:{t:'line',p:[[-90,50],[-130,78],[-170,92],[-212,96]],w:4},src:'05 시공사, 07',d:'독산동 데이터센터는 공랭식이라 냉각수 배출의 직접 영향은 작다고 했습니다(07). 보조 용수와 빗물이 어디로 나가는지는 공개되지 않았습니다. 선은 가정한 경로입니다.'},
+ {id:'imperv',L:'soil',n:'불투수면',st:'pot',g:{t:'derived'},src:'자료 없음',d:'토양 자료는 아직 없습니다. 건물과 도로 아래를 불투수면으로 가정해 층 구조만 보여줍니다.'},
+ {id:'rsoil',L:'soil',n:'하천변 투수 토양',st:'pot',g:{t:'poly',p:reedPoly},src:'자료 없음',d:'하천변 토양 조사 자료는 없습니다. 갈대와 풀숲 구역 아래를 투수 토양으로 가정했습니다.'},
+ {id:'dc',L:'urban',n:'데이터센터 (독산동 724-4)',st:'obs',g:{t:'bld',k:'dc'},src:'01 현장조사, 05 시공사, 07',d:'독산동 724-4 부지입니다(01). 인터뷰 당시 공정률 약 30%의 골조 단계였고 전기와 냉각 설비는 추후 투입된다고 했습니다(05). 공랭식입니다(07). 건물 모양은 개념입니다.'},
+ {id:'units',L:'urban',n:'실외기',st:'pot',g:{t:'bld',k:'unit'},src:'05 시공사',d:'실외기 배치는 "추후"로 미뤄져 공개되지 않았습니다(05). 하천 쪽 배치는 의도치 않은 결과(UC2)를 보여주기 위한 가정입니다.'},
+ {id:'rail',L:'urban',n:'경부선 철도',st:'obs',g:{t:'rail'},src:'01 현장조사',d:'데이터센터 가까이를 지나는 철도입니다(01). 위치는 개념입니다.'},
+ {id:'homes',L:'urban',n:'주거지와 학교',st:'obs',g:{t:'bld',k:'home'},src:'01 현장조사, 03 경로당',d:'현장조사 경로에 아파트 단지, 초등학교, 복지센터가 있었습니다(01). 배치는 개념입니다.'},
+ {id:'reed',L:'veg',n:'하천변 갈대와 풀숲',st:'obs',g:{t:'poly',p:reedPoly},src:'07 환경운동연합',d:'과도한 예초와 도로로 하천변이 노출되어 있다고 했습니다. "나에게 옷을 좀 입혀다오"(07)'},
+ {id:'restore',L:'veg',n:'생태복원지 (개개비 유도지)',st:'lit',g:{t:'hatch',p:restorePoly},src:'08 공원녹지과',d:'안양천 생태복원사업의 목표종이 개개비입니다. 데이터센터는 환경영향평가 대상이 아니어서 구청은 인근 생태 영향을 따로 모니터링하지 않습니다(08). 구역 위치는 개념입니다.'},
+ {id:'otter',L:'animal',n:'수달',st:'obs',g:{t:'line',p:rng(-150,60,15).map(z=>[rc(z),z]),w:16},src:'07 환경운동연합, 11 한국수달연구센터',d:'3년간 추적해 안양천 방문을 영상으로 확인했다고 했습니다(07). 안양천 수달 개체 수 자료는 없고 최근 안양천 조사도 하지 않았습니다(11). 수컷은 물줄기를 따라 약 10km를 오갑니다(11). 보호를 위해 구간으로만 표시합니다.'},
+ {id:'warbler',L:'animal',n:'개개비',st:'lit',g:{t:'dot',p:[-178,140],r:16},src:'08 공원녹지과',d:'복원사업 목표종입니다. 현장조사나 전문가 자문 없이 설계업체가 기존 문헌을 참고해 선정했고 현재 서식 현황은 모릅니다(08).'},
+ {id:'insects',L:'animal',n:'곤충 (메뚜기 등)',st:'obs',g:{t:'dots',p:insects,r:3.5},src:'07 환경운동연합',d:'곤충 개체수가 급감했고 메뚜기는 법정보호종이 아니라 지킬 수단이 없다고 했습니다(07). 점 위치는 개념입니다.'},
+ {id:'fish',L:'animal',n:'물고기',st:'obs',g:{t:'dots',p:fish,r:3.5},src:'07 환경운동연합',d:'물고기가 약 30종에서 6~7종으로 단순화됐다고 했습니다(07). 점 위치는 개념입니다.'},
+ {id:'sound',L:'air',n:'실외기 저주파 소음',st:'pot',g:{t:'poly',p:[[-128,-14],[-250,-130],[-292,-14],[-250,102]]},src:'05 시공사, 11 한국수달연구센터',d:'실외기 소음의 방향과 수준은 모릅니다(05). 소음과 빛의 영향은 연구 없이 단정할 수 없고 퇴치기 사례를 보면 처음엔 피하다 익숙해지면 다시 오지만 건강하게 살려면 없는 편이 낫다고 했습니다(11). 범위는 가정입니다.'},
+ {id:'railnoise',L:'air',n:'철도 소음',st:'obs',g:{t:'poly',p:[[-32,-200],[20,-200],[20,200],[-32,200]]},src:'02 부동산, 03 경로당',d:'데이터센터보다 철도 소음이 더 크다는 진술(02)과 24시간 냉각 소음이 철도 소음에 누적될 것이라는 우려(03)가 있습니다.'},
+ {id:'heat',L:'air',n:'폐열',st:'pot',g:{t:'ell',p:[-168,-14],a:58,b:40},src:'07, 팀 AcciMap',d:'하천변으로 향하는 폐열이 이미 스트레스를 받는 생태계에 부담을 더할 수 있다고 했습니다(07). 미기후 영향은 검토된 적이 없습니다. 범위는 가정입니다.'},
+ {id:'light',L:'air',n:'야간 조명',st:'pot',g:{t:'glow',p:[[-80,-10,48],[-142,-120,30],[-142,70,30]]},src:'11 한국수달연구센터, 팀 AcciMap',d:'야간 조명이 복원지와 수달 이동에 주는 영향 자료는 없습니다. 수달센터는 빛도 없는 편이 낫다고 했습니다(11). 조명 위치는 가정입니다.'}
 ];
-const REL=[['otter','river'],['otter','reed'],['otter','sound'],['otter','light'],['otter','reclaim'],['otter','drain'],['otter','fish'],
- ['warbler','restore'],['warbler','reed'],['warbler','sound'],['warbler','light'],['insects','reed'],['insects','light'],['insects','heat'],
- ['fish','river'],['fish','reclaim'],['fish','drain'],['units','sound'],['units','heat'],['dc','units'],['dc','drain'],['dc','light'],
- ['rail','railnoise'],['railnoise','sound'],['homes','railnoise'],['homes','sound'],['reed','rsoil'],['imperv','drain'],['dc','imperv'],['heat','reed']];
-const EM=Object.fromEntries(E.map(e=>[e.id,e]));E.forEach(e=>e.rel=[]);
-REL.forEach(([a,b])=>{EM[a].rel.push(b);EM[b].rel.push(a)});
+const REL=[
+ ['otter','river','안양천 방문이 영상으로 확인됨(07)'],
+ ['otter','sound','소음은 없는 편이 낫다(11)'],
+ ['otter','light','빛은 없는 편이 낫다(11)'],
+ ['warbler','restore','복원사업 목표종(08)'],
+ ['warbler','reed','개개비 유도지는 하천변 풀숲(08)'],
+ ['warbler','sound','복원지 소음 영향 자료 없음(AcciMap)'],
+ ['warbler','light','복원지 조명 영향 자료 없음(AcciMap)'],
+ ['insects','reed','하천변 곤충 급감(07)'],
+ ['insects','heat','하천변 생물에 대한 폐열 영향 검토 안 됨(07)'],
+ ['fish','river','어종 단순화(07)'],
+ ['fish','reclaim','수온이 오르면 물고기가 떠날 수 있다(07)'],
+ ['units','sound','실외기 소음 수준 미공개(05)'],
+ ['units','heat','공랭식 실외기 폐열(07)'],
+ ['dc','units','설비 배치는 추후(05)'],
+ ['dc','drain','배수 경로 미공개'],
+ ['dc','light','건물 조명 영향 자료 없음'],
+ ['heat','reed','하천변 미기후 영향 검토 안 됨(07)'],
+ ['rail','railnoise','철도 소음(02, 03)'],
+ ['homes','railnoise','철도 소음이 더 크다(02)'],
+ ['homes','sound','냉각 소음 누적 우려(03)'],
+ ['dc','imperv','가정: 건물 아래 불투수면'],
+ ['reed','rsoil','가정: 풀숲 아래 투수 토양']];
+const EM=Object.fromEntries(E.map(e=>[e.id,e]));E.forEach(e=>{e.rel=[];e.why={}});
+REL.forEach(([a,b,w])=>{EM[a].rel.push(b);EM[b].rel.push(a);EM[a].why[b]=w;EM[b].why[a]=w});
 
 /* ---------- 상태 ---------- */
 const S={yaw:-0.62,pitch:0.6,zoom:1,gap:100,vis:LAYERS.map(()=>true),sel:null,selPhoto:null,hover:null,base:CONCEPT,baseName:null,placing:false,draft:null,photos:[],pane:'about'};
@@ -330,8 +348,13 @@ let caps={assets:null,db:null,user:null,editor:false};
 function render(){
  if(S.pane==='about'){pane.innerHTML=`
   <h2>말하지 못하는 존재를 지도 위에</h2>
-  <p>독산동 데이터센터 인허가 검토는 주민 민원 목록에서 출발해 안양천과 그곳의 생물을 다루지 않았습니다. 이 지도는 같은 땅을 대기, 동물, 식생, 도시 환경, 토양, 수계 여섯 층으로 나눠 무엇이 확인되었고 무엇을 모르는지 보여줍니다.</p>
-  <p class="mute">팀 개입안 3 안양천 대변인석의 의견서 자료, 개입안 4 생태 베이스라인 시민 모니터링의 기록 지도로 쓰는 것을 전제로 합니다.</p>
+  <p>독산동 데이터센터 허가 검토는 주민 민원 목록에서 출발했고 데이터센터는 환경영향평가 대상도 아니었습니다(04, 08). 그래서 안양천과 그곳의 수달, 개개비, 곤충, 물고기는 어떤 서류에도 없습니다.</p>
+  <p>이 지도는 인터뷰로 확인된 것과 아직 모르는 것을 같은 땅 위에 나란히 놓습니다. 영향을 주장하지 않고 지식의 빈칸을 보여주는 것이 목적입니다.</p>
+  <p class="mute">팀 개입안 3 안양천 대변인석의 의견서 자료와 개입안 4 생태 베이스라인 시민 모니터링의 기록 지도로 쓰는 것을 전제로 합니다.</p>
+  <h3>이 지도 읽는 법</h3>
+  <p>하나의 땅을 여섯 장의 판으로 띄워 쌓은 분해 축측도입니다. 위에서부터 대기(01), 동물(02), 식생(03), 도시 환경(04), 토양(05), 수계(06) 순서이고 모든 판은 같은 범위와 좌표를 씁니다. 판을 합치면 한 장의 지도가 됩니다.</p>
+  <p>요소를 누르면 그 요소와 이어진 다른 층의 요소가 주황 점선으로 연결됩니다. 연결선은 인터뷰와 팀 AcciMap에서 경로로 언급된 관계입니다. <b>영향이 확인되었다는 뜻은 아닙니다.</b></p>
+  <p class="mute">조작: 드래그로 회전, 휠이나 +/− 로 확대, 왼쪽 아래 버튼으로 층을 켜고 끄기, 슬라이더로 층 간격 조절, 펼치기와 합치기.</p>
   <h3>근거 수준</h3>
   <div class="leg"><div>${legSvg('obs')}<span><b>관찰 기록</b> 현장조사나 인터뷰이가 직접 관찰한 것</span></div><div>${legSvg('lit')}<span><b>문헌·자료</b> 행정 자료, 문헌, 전문가 답변으로 확인한 것</span></div><div>${legSvg('pot')}<span><b>잠재·미검증</b> 영향이 있을 수 있으나 자료가 없는 것</span></div></div>
   <h3>공간 데이터</h3>
@@ -348,8 +371,8 @@ function render(){
  }
  if(S.pane==='el'){
   const e=S.sel&&EM[S.sel];
-  let h=e?`<h2>${esc(e.n)}</h2><p>${stTag(e.st)}<span class="mute">${esc(LAYERS[LI[e.L]].n)} 층</span></p><p>${esc(e.d)}</p><p class="mute">출처: ${esc(e.src)}</p><h3>연결된 요소</h3><div class="rel">${e.rel.map(r=>`<button data-e="${r}">${esc(EM[r].n)}</button>`).join('')}</div>${relPhotos(e.id)}`:`<h2>비인간 요소</h2><p class="mute">지도나 목록에서 요소를 고르면 관련된 층의 요소가 주황 점선으로 이어집니다.</p>`;
-  h+=[...LAYERS].reverse().map(L=>`<h3>${L.n}</h3>`+E.filter(x=>x.L===L.id).map(x=>`<button class="el${S.sel===x.id?' on':''}" data-e="${x.id}">${stTag(x.st)}${esc(x.n)}</button>`).join('')).join('');
+  let h=e?`<h2>${esc(e.n)}</h2><p>${stTag(e.st)}<span class="mute">${esc(LAYERS[LI[e.L]].n)} 층</span></p><p>${esc(e.d)}</p><p class="mute">출처: ${esc(e.src)}</p><h3>연결된 요소</h3><div>${e.rel.map(r=>`<button class="el" data-e="${r}">${stTag(EM[r].st)}<b>${esc(EM[r].n)}</b><br><span class="mute">${esc(e.why[r]||'')}</span></button>`).join('')}</div>${relPhotos(e.id)}`:`<h2>비인간 요소</h2><p class="mute">지도나 목록에서 요소를 고르면 이어진 요소가 주황 점선으로 연결됩니다. 연결은 언급된 경로이며 확인된 영향이 아닙니다. 모든 요소의 위치는 개념 배치입니다.</p>`;
+  h+=(e?'<h3 style="margin-top:26px">전체 요소</h3>':'')+[...LAYERS].reverse().map(L=>`<h3>${L.n}</h3>`+E.filter(x=>x.L===L.id).map(x=>`<button class="el${S.sel===x.id?' on':''}" data-e="${x.id}">${stTag(x.st)}${esc(x.n)}</button>`).join('')).join('');
   pane.innerHTML=h;pane.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{S.sel=b.dataset.e;S.selPhoto=null;const L=LI[EM[S.sel].L];if(!S.vis[L]){S.vis[L]=true;drawLyrs()}render();redraw();pane.scrollTop=0});
   pane.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>{S.selPhoto=b.dataset.ph;setPane('ph');redraw()});
  }
@@ -359,7 +382,7 @@ function relPhotos(id){const ps=S.photos.filter(p=>p.el===id);if(!ps.length)retu
 function renderPhotos(){
  const sel=S.photos.find(p=>p.key===S.selPhoto);let h='';
  if(sel){h+=`<div class="ph"><img src="${esc(sel.src)}" alt="${esc(sel.place)}"><div><b>${esc(sel.place||'장소명 없음')}</b>${sel.el&&EM[sel.el]?`<p style="margin:4px 0">${stTag(EM[sel.el].st)}${esc(EM[sel.el].n)}</p>`:''}<p style="margin:4px 0">${esc(sel.note||'')}</p>${sel.local?'<p class="mute">내 브라우저에서만 보이는 미리보기입니다.</p>':''}${caps.editor&&!sel.local?`<button class="btn" id="delph">사진 삭제</button>`:''}</div></div>`}
- h+=`<h2>현장 사진</h2><p class="mute">실제 독산동에서 찍은 사진을 지도 위치와 비인간 요소에 연결합니다. 핀을 누르면 여기에 사진이 열립니다.</p>`;
+ h+=`<h2>현장 사진</h2><p class="mute">연구팀이 독산동에서 직접 찍은 사진만 올립니다. 사진은 도시 환경 층의 핀으로 표시되고 핀을 누르면 여기에 열립니다.</p><p class="mute">수달 흔적 사진은 정확한 지점 대신 교량이나 구간 단위로 위치를 찍어 주세요. 위치가 알려지면 사람이 몰려 방해가 될 수 있습니다.</p>`;
  if(S.photos.length)h+=`<div class="thumbs" style="margin-bottom:10px">${S.photos.map(p=>`<button data-ph="${esc(p.key)}" class="${p.key===S.selPhoto?'on':''}"><img src="${esc(p.src)}" alt="${esc(p.place)}"></button>`).join('')}</div>`;
  const canUp=false;
  h+=`<p class="warn">여기서 올린 사진은 내 브라우저에서만 미리 보입니다. 모두에게 보이게 하려면 저장 후 나오는 안내대로 사진 파일과 photos.json 한 줄을 저장소 photos 폴더에 올리세요.</p>`;
