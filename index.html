@@ -37,6 +37,7 @@ canvas.drag{cursor:grabbing}
 .lt i{width:11px;height:11px;border-radius:3px}
 .lt[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 .btn{font:inherit;font-size:13px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer;min-height:32px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .btn.pri{background:var(--ink);color:var(--paper)}
 .btn:disabled{opacity:.4;cursor:default}
 label.sl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
@@ -197,7 +198,7 @@ const E0=[
  {id:'rsoil',L:'soil',n:'하천변 투수 토양',st:'pot',g:{t:'poly',p:reedPoly},src:'자료 없음',d:'하천변 토양 조사 자료는 없습니다. 갈대와 풀숲 구역 아래를 투수 토양으로 가정했습니다.'},
  {id:'dc',L:'urban',n:'데이터센터 (독산동 724-4)',st:'obs',g:{t:'bld',k:'dc'},src:'01 현장조사, 05 시공사, 07',d:'독산동 724-4 부지입니다(01). 인터뷰 당시 공정률 약 30%의 골조 단계였고 전기와 냉각 설비는 추후 투입된다고 했습니다(05). 공랭식입니다(07). 건물 모양은 개념입니다.'},
  {id:'units',L:'urban',n:'실외기',st:'pot',g:{t:'bld',k:'unit'},src:'05 시공사',d:'실외기 배치는 "추후"로 미뤄져 공개되지 않았습니다(05). 하천 쪽 배치는 의도치 않은 결과(UC2)를 보여주기 위한 가정입니다.'},
- {id:'rail',L:'urban',n:'경부선 철도',st:'obs',g:{t:'rail'},src:'01 현장조사',d:'데이터센터 가까이를 지나는 철도입니다(01). 위치는 개념입니다.'},
+ {id:'rail',L:'urban',n:'철도',st:'obs',g:{t:'rail'},src:'01 현장조사',d:'데이터센터 가까이를 지나는 철도입니다(01). 위치는 개념입니다.'},
  {id:'homes',L:'urban',n:'주거지와 학교',st:'obs',g:{t:'bld',k:'home'},src:'01 현장조사, 03 경로당',d:'현장조사 경로에 아파트 단지, 초등학교, 복지센터가 있었습니다(01). 배치는 개념입니다.'},
  {id:'reed',L:'veg',n:'하천변 갈대와 풀숲',st:'obs',g:{t:'poly',p:reedPoly},src:'07 환경운동연합',d:'과도한 예초와 도로로 하천변이 노출되어 있다고 했습니다. "나에게 옷을 좀 입혀다오"(07)'},
  {id:'restore',L:'veg',n:'생태복원지 (개개비 유도지)',st:'lit',g:{t:'hatch',p:restorePoly},src:'08 공원녹지과',d:'안양천 생태복원사업의 목표종이 개개비입니다. 데이터센터는 환경영향평가 대상이 아니어서 구청은 인근 생태 영향을 따로 모니터링하지 않습니다(08). 구역 위치는 개념입니다.'},
@@ -427,6 +428,10 @@ function render(){
   <p class="mute">조작: 드래그로 회전, 휠이나 +/− 로 확대, 왼쪽 아래 버튼으로 층을 켜고 끄기, 슬라이더로 층 간격 조절, 펼치기와 합치기.</p>
   <h3>팀원과 함께 고치기</h3>
   <p>이 GitHub 사이트에서는 화면에서 바로 편집할 수 없습니다. 저장소의 <code>index.html</code>에서 요소 목록(<code>const E0=[</code>)과 연결(<code>const REL0=[</code>)을 고치거나 팀이 함께 쓰는 Claude 버전 지도에서 편집하세요. 자세한 방법은 저장소 README에 있습니다.</p>
+  <h3>의견 남기기</h3>
+  <p>요소를 고르면 패널 아래에 의견 남기기가 있습니다. 남긴 의견은 저장소 Issues에 모이고 관리자가 확인해 지도에 반영합니다. GitHub 계정이 필요합니다.</p>
+  <div class="row"><a class="btn pri" href="${issueURL(null)}" target="_blank" rel="noopener">지도 전체 의견 남기기</a><a class="btn" href="${REPO}/issues" target="_blank" rel="noopener">남긴 의견 보기</a></div>
+  <p class="mute" style="margin-top:6px">저장소가 공개라 누구나 읽을 수 있습니다. 인터뷰이 실명과 연락처는 적지 말아 주세요.</p>
   <h3>근거 수준</h3>
   <div class="leg"><div>${legSvg('obs')}<span><b>관찰 기록</b> 현장조사나 인터뷰이가 직접 관찰한 것</span></div><div>${legSvg('lit')}<span><b>문헌·자료</b> 행정 자료, 문헌, 전문가 답변으로 확인한 것</span></div><div>${legSvg('pot')}<span><b>잠재·미검증</b> 영향이 있을 수 있으나 자료가 없는 것</span></div></div>
   <h3>공간 데이터</h3>
@@ -445,7 +450,7 @@ function render(){
   if(S.edit){renderEdit();return}
   const e=S.sel&&EM[S.sel],cw=caps.canWrite;let h='';
   if(e){h+=`<h2>${esc(e.n)}</h2><p>${stTag(e.st)}<span class="mute">${esc(LAYERS[LI[e.L]].n)} 층${e.custom?' · 팀원이 추가한 요소':''}</span></p><p>${esc(e.d)}</p><p class="mute">출처: ${esc(e.src||'적지 않음')}</p>${e.edited?`<p class="mute">마지막 수정: <span id="who">팀원</span> · ${esc(fmtT(e.edited.at))}</p>`:''}${cw?'<div class="row"><button class="btn" id="edit">이 요소 편집</button></div>':''}
-   <h3>연결된 요소</h3><div>${e.rel.length?e.rel.map(r=>`<button class="el" data-e="${r}">${stTag(EM[r].st)}<b>${esc(EM[r].n)}</b><br><span class="mute">${esc(e.why[r]||'')}</span></button>`).join(''):'<p class="mute">연결 없음</p>'}</div>${relPhotos(e.id)}`}
+   <h3>연결된 요소</h3><div>${e.rel.length?e.rel.map(r=>`<button class="el" data-e="${r}">${stTag(EM[r].st)}<b>${esc(EM[r].n)}</b><br><span class="mute">${esc(e.why[r]||'')}</span></button>`).join(''):'<p class="mute">연결 없음</p>'}</div>${relPhotos(e.id)}${fbBox(e)}`}
   else h+=`<h2>비인간 요소</h2><p class="mute">지도나 목록에서 요소를 고르면 이어진 요소가 주황 점선으로 연결됩니다. 연결은 언급된 경로이며 확인된 영향이 아닙니다. 모든 요소의 위치는 개념 배치입니다.</p>`;
   if(cw)h+=`<div class="row" style="margin:14px 0 4px"><button class="btn pri" id="addel">+ 새 요소 추가</button></div>`;
   h+=(e?'<h3 style="margin-top:26px">전체 요소</h3>':'')+[...LAYERS].reverse().map(L=>`<h3>${L.n}</h3>`+E.filter(x=>x.L===L.id).map(x=>`<button class="el${S.sel===x.id?' on':''}" data-e="${x.id}">${stTag(x.st)}${esc(x.n)}</button>`).join('')).join('');
@@ -456,6 +461,7 @@ function render(){
   pane.querySelectorAll('[data-ph]').forEach(bt=>bt.onclick=()=>{S.selPhoto=bt.dataset.ph;setPane('ph');redraw()});
   pane.querySelectorAll('[data-unhide]').forEach(bt=>bt.onclick=async()=>{const id=bt.dataset.unhide;await dbSet('elements/'+id,{...DB.el[id],hidden:false});render()});
   const ed=$e('edit');if(ed)ed.onclick=()=>{const o=DB.el[e.id]||{};S.edit={id:e.id,custom:!!e.custom,L:e.L,n:e.n,st:e.st,src:e.src||'',d:e.d||'',movable:!!e.custom||MOVABLE((E0.find(x=>x.id===e.id)||e).g.t),dx:+o.dx||0,dz:+o.dz||0,x:e.custom?e.g.p[0]:null,z:e.custom?e.g.p[1]:null};render()};
+  mountGiscus(e);
   const ad=$e('addel');if(ad)ad.onclick=()=>{S.edit={id:null,custom:true,L:'animal',n:'',st:'pot',src:'',d:'',movable:true,x:null,z:null};render()};
   if(e&&e.edited&&e.edited.by&&caps.user){const by=String(e.edited.by);caps.user.profiles([by]).then(ps=>{const w=$e('who');if(w)w.textContent=(ps&&ps[by]&&ps[by].name)||'팀원'}).catch(()=>{})}
  }
@@ -501,6 +507,18 @@ function renderEdit(){
    if(d.custom)await dbDel('elements/'+d.id);else await dbSet('elements/'+d.id,{...(DB.el[d.id]||{}),hidden:true});S.edit=null;S.sel=null;render();redraw()};
  }
 }
+const REPO='https://github.com/ziyeong/doksan-datacenter';
+const GISCUS={repo:'ziyeong/doksan-datacenter',repoId:'',category:'',categoryId:''};
+function issueURL(e){
+ const title=e?`[${e.n}] 의견`:'[지도 전체] 의견';
+ const body=(e?`요소: ${e.n} (${LAYERS[LI[e.L]].n} 층)\n현재 근거 수준: ${ST[e.st][0]}\n현재 출처: ${e.src||'없음'}\n\n`:'')+'## 의견\n고칠 내용이나 추가할 내용을 적어 주세요.\n\n## 근거\n인터뷰 번호, 문헌, 현장 사진 등을 적어 주세요. 근거가 없으면 "근거 없음"이라고 적어 주세요.\n\n※ 저장소가 공개라 실명과 연락처는 적지 말아 주세요.';
+ return REPO+'/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body)}
+function fbBox(e){
+ const q=encodeURIComponent('is:issue "['+e.n+']"');
+ return `<h3>의견</h3>${GISCUS.repoId?'<div id="gsc"></div>':''}<div class="row"><a class="btn pri" href="${esc(issueURL(e))}" target="_blank" rel="noopener">이 요소에 의견 남기기</a><a class="btn" href="${REPO}/issues?q=${q}" target="_blank" rel="noopener">이 요소 의견 보기</a></div><p class="mute" style="margin-top:6px">GitHub 계정으로 남깁니다. 관리자가 확인해 반영합니다.</p>`}
+function mountGiscus(e){const box=$e('gsc');if(!box||!e||!GISCUS.repoId)return;const sc=document.createElement('script');sc.src='https://giscus.app/client.js';
+ const at={'data-repo':GISCUS.repo,'data-repo-id':GISCUS.repoId,'data-category':GISCUS.category,'data-category-id':GISCUS.categoryId,'data-mapping':'specific','data-term':'['+e.n+'] '+e.id,'data-reactions-enabled':'0','data-emit-metadata':'0','data-input-position':'top','data-theme':'light','data-lang':'ko','crossorigin':'anonymous'};
+ Object.entries(at).forEach(([k,v])=>sc.setAttribute(k,v));sc.async=true;box.appendChild(sc)}
 function relPhotos(id){const ps=S.photos.filter(p=>p.el===id);if(!ps.length)return '';return `<h3>관련 현장 사진</h3><div class="thumbs">${ps.map(p=>`<button data-ph="${esc(p.key)}"><img src="${esc(p.src)}" alt="${esc(p.place)}"></button>`).join('')}</div>`}
 function renderPhotos(){
  const sel=S.photos.find(p=>p.key===S.selPhoto);let h='';
